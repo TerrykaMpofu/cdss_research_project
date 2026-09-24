@@ -1,0 +1,19 @@
+"""Route to human_review when policy fires. auto_acted is ALWAYS False.
+
+Challenge: write a unit test for this agent before you implement run().
+See docs/guides/tools_and_architecture.md and STUDENT_BUILD_GUIDE.md Segment 5.
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict
+
+from src.agents.base import BaseAgent
+
+
+class EscalationAgent(BaseAgent):
+    name = "escalation"
+    role = "escalation"
+
+    def run(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        raise NotImplementedError("EscalationAgent.run — implement using config/config.yaml")

@@ -1,0 +1,17 @@
+# Optional extras — not required for the default Colab / VS Code path.
+# Install only what you need:
+#   pip install -r requirements-optional.txt
+
+# Deep learning (neural nets + LSTM time-series)
+torch>=2.0.0
+
+# Local open-weight LLM via transformers
+transformers>=4.40.0
+accelerate>=0.30.0
+
+# CrewAI alternative orchestrator (LangGraph is the primary path)
+crewai>=0.70.0
+
+# FastAPI serving (if you expose the CDS pipeline as an HTTP API)
+fastapi>=0.104.0
+uvicorn>=0.24.0

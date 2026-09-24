@@ -1,0 +1,172 @@
+# =============================================================================
+# STUDENT STARTER — edit policy here, not inside agent source.
+# Numbers below are STARTING defaults from the reference design. You must be
+# able to justify each cutoff in the paper (Sepsis-3 / ACC-AHA context).
+# =============================================================================
+# =============================================================================
+# CDSS Agentic AI — central configuration
+# Edit this file rather than hard-coding thresholds in Python.
+# =============================================================================
+
+project:
+  name: CDSS Agentic AI
+  tracks:
+    - sepsis_sage          # acute ICU deterioration / Sepsis-3
+    - cardioguard          # chronic ASCVD risk + medication safety
+  default_track: sepsis_sage
+  random_seed: 42
+
+paths:
+  data_dir: datasets
+  raw_dir: datasets/raw
+  processed_dir: datasets/processed
+  mimic_dir: datasets/mimic-iv-demo
+  models_dir: artifacts/models
+  logs_dir: artifacts/logs
+  audit_log: artifacts/logs/decision_audit.jsonl
+  human_review_queue: artifacts/logs/human_review_queue.jsonl
+
+# -----------------------------------------------------------------------------
+# Data sources
+# MIMIC-IV Clinical Database Demo is open (no credentialing). Full MIMIC-IV
+# requires PhysioNet CITI training and is NOT downloaded by default.
+# Synthetic multi-hospital EHR is always generated so the pipeline runs offline.
+# UCI medical datasets calibrate the synthetic generator (no PHI).
+# -----------------------------------------------------------------------------
+data:
+  mimic_iv_demo_version: "2.2"
+  mimic_iv_demo_base_url: "https://physionet.org/files/mimic-iv-demo/2.2"
+  download_mimic: true
+  download_uci: true
+  n_synthetic_patients: 900
+  n_timeseries_hours: 24
+  hospitals:
+    - id: Hospital_A
+      type: academic_medical_center
+      missingness: 0.04
+      acuity_shift: 0.15          # sicker ICU mix
+    - id: Hospital_B
+      type: community_hospital
+      missingness: 0.12
+      acuity_shift: 0.00
+    - id: Hospital_C
+      type: outpatient_clinic
+      missingness: 0.08
+      acuity_shift: -0.10
+  uci:
+    heart_disease: true
+    diabetes: true
+    breast_cancer: true
+    hepatitis: true
+
+# -----------------------------------------------------------------------------
+# Clinical coding (syllabus: report diagnosis / procedure / drug codes)
+# -----------------------------------------------------------------------------
+codes:
+  sepsis_icd10: ["A41.9", "A41.01", "A41.02", "R65.20", "R65.21"]
+  cardio_icd10: ["I10", "E11.9", "E11.65", "I25.10", "I25.9"]
+  sepsis_procedures: ["5A1935Z", "0BH17EZ", "05HC33Z"]   # vent / airway / central line (ICD-10-PCS)
+  cardio_cpt: ["80061", "83036"]                          # lipid panel, HbA1c
+  sepsis_rxnorm: ["3628", "11124", "36437", "161"]        # dopamine, norepinephrine, vancomycin, epinephrine
+  cardio_rxnorm: ["36567", "29046", "6809", "20352"]      # simvastatin, lisinopril, metformin, carvedilol
+
+# -----------------------------------------------------------------------------
+# ML models
+# -----------------------------------------------------------------------------
+models:
+  test_size: 0.25
+  cv_folds: 5
+  sepsis:
+    target: sepsis_flag
+    positive_label: 1
+    algorithms: [logistic_regression, random_forest, xgboost, mlp]
+    primary: xgboost
+    features:
+      - heart_rate
+      - resp_rate
+      - temperature
+      - sbp
+      - map
+      - wbc
+      - lactate
+      - creatinine
+      - platelets
+      - age
+      - comorbidity_count
+  cardio:
+    target: ascvd_event
+    algorithms: [logistic_regression, random_forest, xgboost]
+    primary: random_forest
+    features:
+      - age
+      - sex_male
+      - race_aa
+      - total_chol
+      - hdl
+      - sbp
+      - bp_treated
+      - diabetes
+      - smoker
+      - a1c
+  timeseries:
+    enabled: true
+    window_hours: 6
+    horizon_hours: 6
+    features: [heart_rate, resp_rate, temperature, sbp, spo2]
+    algorithm: lstm            # falls back to windowed MLP/RF if torch missing
+  neural_net:
+    hidden_layers: [32, 16]
+    max_iter: 400
+    learning_rate: 0.001
+
+# -----------------------------------------------------------------------------
+# Agent policy (observe → verify → score → escalate → record)
+# -----------------------------------------------------------------------------
+agents:
+  orchestrator: langgraph      # langgraph | sequential | crew
+  verification:
+    # Sepsis: labs/vitals must be recent enough to trust a deterioration flag
+    max_lab_age_hours: 24
+    max_vital_age_hours: 4
+    min_complete_ratio: 0.75
+    required_vitals: [heart_rate, resp_rate, temperature, sbp]
+    required_labs_sepsis: [wbc, lactate, creatinine, platelets]
+    # Cardio: stale outpatient data should not drive a 10-year risk decision
+    max_visit_age_days: 365
+    required_labs_cardio: [total_chol, hdl]
+  escalation:
+    # Sepsis early-warning: calibrated probability of deterioration / sepsis
+    sepsis_high_risk: 0.35
+    sepsis_ambiguous: [0.20, 0.35]
+    # ACC/AHA 10-year ASCVD: 7.5% is the historical statin-consideration cut
+    cardio_high_risk: 0.075
+    cardio_intermediate: 0.050
+    auto_act_below: 0.20
+    route_incomplete_to_human: true
+    route_drug_interaction_to_human: true
+  explanation:
+    shap_max_features: 8
+    language: plain            # plain | technical
+  qc:
+    max_probability: 0.999
+    min_probability: 0.001
+    flag_out_of_range_vitals: true
+
+# -----------------------------------------------------------------------------
+# LLM backends for rationale generation + multi-turn clinician chat
+# -----------------------------------------------------------------------------
+llm:
+  provider: mock               # mock | openai | ollama | huggingface
+  openai_model: gpt-4o-mini
+  ollama_model: llama3.2
+  ollama_base_url: http://localhost:11434
+  hf_model: microsoft/Phi-3-mini-4k-instruct
+  temperature: 0.2
+  max_tokens: 700
+  timeout_seconds: 60
+
+conversation:
+  system_role: clinical_cds_assistant
+  memory: buffer               # buffer | summary
+  max_turns: 20
+  max_history_tokens: 4000
