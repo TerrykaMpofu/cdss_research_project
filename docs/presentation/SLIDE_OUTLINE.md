@@ -2,6 +2,8 @@
 
 **Create:** `CDSS_Research_Presentation.pptx` (or Google Slides export) and `CDSS_Presentation.mp4` (8–10 minutes).
 
+The written deliverable is **one** comparison paper (`docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md`). The slides should match that paper: both tracks, then acute vs chronic agentic AI.
+
 Follow the course Research Presentation Outline if Canvas posts one. Otherwise use this 12-slide spine covering **both** tracks.
 
 | # | Slide | Content | Figure |
@@ -14,14 +16,14 @@ Follow the course Research Presentation Outline if Canvas posts one. Otherwise u
 | 6 | Methods — agents | 4 syllabus roles + order | `05` and/or `06`; `08`/`09` |
 | 7 | Sepsis-SAGE results | AUROC vs qSOFA; routing | `02` |
 | 8 | CardioGuard results | ML vs PCE; interactions | `03` |
-| 9 | Fairness / subgroups | Hospital or comorbidity; Obermeyer | table |
+| 9 | Acute vs chronic comparison | Reason codes, review rates, what stayed identical | table from the paper §6 |
 | 10 | HITL + enterprise | Approve/Modify/Deny; 3-line cloud vs OSS | dashboard screenshot |
 | 11 | Limits + future | Validation gap; not for deployment | — |
-| 12 | References + link | GitHub, video, paper | — |
+| 12 | References + link | GitHub, video, comparison paper | — |
 
 **Recording**
 
-1. Timebox: ~1 min problem, ~2 min methods, ~4 min results, ~2 min discussion, ~1 min close.
+1. Timebox: ~1 min problem, ~2 min methods, ~4 min results (including the comparison), ~2 min discussion, ~1 min close.
 2. One live demo ≤ 45 s (infer or Gradio), then back to slides.
 3. Do not read the paper aloud. Speak to the figures: verification before imputation.
 

@@ -8,7 +8,7 @@ Create `docs/results/challenge_log.md` and paste a short answer under each **Q**
 
 ## Segment 0 — Repository and submission skeleton
 
-**Already here:** `README.md`, paper outlines, slide outline, this guide.
+**Already here:** `README.md`, the comparison-paper outline, slide outline, this guide.
 
 **You create now**
 
@@ -17,9 +17,9 @@ Create `docs/results/challenge_log.md` and paste a short answer under each **Q**
 | GitHub repo (clone of *this* starter) | Week 14 individual submission |
 | `docs/results/challenge_log.md` | Written verification of each segment |
 | `docs/environment_notes.md` | Python version, OS, Colab vs laptop |
-| Paper titles + author list in both `docs/paper/*.md` | Do not wait until Week 13 |
+| Paper title + author list in `docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md` | One paper covering both tracks; do not wait until Week 13 |
 
-**Q0.1** Who owns which track (Sepsis-SAGE vs CardioGuard) and who owns HITL / evaluation / paper? Write names.
+**Q0.1** Who owns which track (Sepsis-SAGE vs CardioGuard) and who owns HITL / evaluation / the comparison paper? Write names.
 
 **Q0.2** What does “complete” mean on the Week 14 checklist in the syllabus? List the artifacts a grader must find without opening Canvas.
 
@@ -57,15 +57,19 @@ Create `docs/results/challenge_log.md` and paste a short answer under each **Q**
 
 **Figures:** `04_data_intake.png`, station 1 on `08` / `09`
 
-**Already here:** `datasets/samples/canonical_schema.csv`, `src/data/*.py` stubs, `docs/guides/data_cleaning_and_training.md`.
+**Already here:** `docs/canonical_schema.md`, `docs/guides/datasets_and_mimic_iv.md`, `src/data/*.py` stubs. **No datasets are shipped.**
 
 **You create / implement**
 
+- Obtain **full MIMIC-IV** (CITI + DUA) and implement `src/data/mimic.py` (not the demo-only mapper)
+- `src/data/provenance.py` — identity / source / join-key checks
 - `src/data/uci.py` — public tables to **calibrate** synthetic means (not as training rows unless you justify it)
 - `src/data/synthetic.py` — multi-hospital EHR (A academic, B community, C outpatient)
-- `src/data/mimic.py` — MIMIC-IV **demo** mapper if PhysioNet is reachable
-- `src/data/loaders.py` — `download_all` + `build_cohort` → `datasets/processed/patients_canonical.csv`
+- Optional Synthea loader for CardioGuard
+- `src/data/loaders.py` — `build_cohort` → `datasets/processed/patients_canonical.csv`
+- `datasets/reference/drug_interactions.csv` (you author and cite)
 - `docs/codes_inventory.md` — ICD-10 / CPT / RxNorm table
+- Frequency/cost table for both measures (syllabus)
 
 **Q2.1** Which columns are *identity / provenance* fields, and which agent must read them **before** any imputation?
 
@@ -73,7 +77,7 @@ Create `docs/results/challenge_log.md` and paste a short answer under each **Q**
 
 **Q2.3** Hospital_B has 12% missingness by design. If your Verification fail rate is 0%, what probably went wrong?
 
-**Q2.4** Why is full MIMIC-IV out of scope?
+**Q2.4** What does the MIMIC-IV DUA forbid you from posting on GitHub, and how will a grader still reproduce your N?
 
 ---
 
@@ -114,7 +118,7 @@ Create `docs/results/challenge_log.md` and paste a short answer under each **Q**
 
 **Q4.1** If sepsis AUROC is 1.00 on synthetic data, is that success or leakage / separable labels? What did you change?
 
-**Q4.2** Why is MIMIC demo N ≈ 100 a **schema / provenance** check and not an external validation set?
+**Q4.2** After inclusion criteria, what is your full MIMIC-IV N? Why is a single-center EHR still not a multi-site prospective validation?
 
 **Q4.3** PCE was derived for Black and White adults. What does your code do for other race values, and what caveat do you print?
 
@@ -211,7 +215,7 @@ Two layers (do not report only AUROC):
 | A — models | Does the learner beat / match the clinical comparator on hold-out? | `model_metrics.json` |
 | B — agents | Does the graph verify, escalate, and record? | `agent_eval.csv`, `ablation.json` |
 
-Compare **Sepsis-SAGE vs CardioGuard** on human-review rate, verification-fail rate, QC-fail rate, and at least one subgroup (age or comorbidity).
+Compare **Sepsis-SAGE vs CardioGuard** on human-review rate, verification-fail rate, QC-fail rate, and at least one subgroup (age or comorbidity). Put that table in the comparison paper (section 6).
 
 **Q8.1** Why would a *higher* human-review rate on Hospital_B be a feature, not a bug?
 
@@ -223,10 +227,12 @@ Compare **Sepsis-SAGE vs CardioGuard** on human-review rate, verification-fail r
 
 ## Segment 9 — Paper, slides, video, enterprise memo
 
-**Already here:** outlines in `docs/paper/` and `docs/presentation/SLIDE_OUTLINE.md`.
+**Already here:** comparison-paper outline in `docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md` and `docs/presentation/SLIDE_OUTLINE.md`.
 
-**You create:** filled papers, `docs/presentation/CDSS_Research_Presentation.pptx`, `CDSS_Presentation.mp4` (8–10 min), one-page `docs/enterprise_vs_opensource_memo.md`.
+**You create:** the filled comparison paper, `docs/presentation/CDSS_Research_Presentation.pptx`, `CDSS_Presentation.mp4` (8–10 min), one-page `docs/enterprise_vs_opensource_memo.md`.
 
-**Q9.1** Gap sentence: what do Collaço / Kolbinger / Liu *not* show that your two-track verify → escalate → record demo shows?
+Do **not** submit separate Sepsis-SAGE and CardioGuard papers. Those filenames are retired redirects.
+
+**Q9.1** Gap sentence: what do Collaço / Kolbinger / Liu *not* show that your two-track verify → escalate → record comparison shows?
 
 **Q9.2** Name three enterprise platforms and one open-source counterpart. Which axis (cost, BAA, lock-in, FHIR) matters most for a hospital that will not deploy *this* prototype?

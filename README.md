@@ -23,17 +23,18 @@ This is a **teaching prototype**. It must never diagnose, prescribe, place order
 | Deliverable | Starter path | Your job |
 |---|---|---|
 | Project README | this file | Rewrite for *your* group’s results |
-| Two-track paper | `docs/paper/` | Fill every heading; ≥7 peer-reviewed sources |
+| Comparison paper (both tracks, acute vs chronic) | `docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md` | Fill every heading; ≥7 peer-reviewed sources |
 | Slides + 8–10 min `.mp4` | `docs/presentation/` | Create PPT/Google Slides and record |
 | Working code | `src/`, `scripts/`, `notebooks/` | Implement the stubs |
 | Evaluation of **acute vs chronic** agentic CDS | `src/eval/`, `docs/results/` | Tables + write-up |
 | Open-source vs enterprise memo | `docs/enterprise_vs_opensource_memo.md` | One page; do **not** implement cloud agents |
 | Architecture figures | `docs/figures/` | Already provided; cite them in paper/slides |
+| Datasets (full MIMIC-IV + others) | `datasets/` (empty) | **You add**; see `datasets/README.md` |
 | Tests | `tests/` | Make the specification tests pass |
 
 ## Architecture in one picture
 
-Both tracks share **one lifecycle** and **one agent pattern**. They differ in population, features, comparator, and escalation policy.
+Both tracks share **one lifecycle** and **one agent pattern**. They differ in population, features, comparator, and escalation policy. The course paper is **one comparison** of those two settings, not two separate papers.
 
 ![Two tracks, one lifecycle](docs/figures/00_dual_project_overview.png)
 
@@ -69,6 +70,8 @@ See [`docs/hypotheses_and_research_goals.md`](docs/hypotheses_and_research_goals
 - Does the agent layer add safety behavior that AUROC alone cannot show?
 - How do acute (hours-old labs) and chronic (12-month visit freshness + polypharmacy) escalation patterns differ?
 - What does an open-source Colab agent buy versus enterprise agent platforms (HIPAA/BAA, cost, lock-in)?
+
+Write the answers in [`docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md`](docs/paper/Comparison%20of%20Sepsis_SAGE_vs_CardioGuard_Paper.md).
 
 ## Human-in-the-loop (required)
 

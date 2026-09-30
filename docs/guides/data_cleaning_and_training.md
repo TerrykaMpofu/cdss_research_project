@@ -8,7 +8,7 @@
 
 Every source maps onto the same columns. Agents must not branch on “MIMIC vs synthetic” except to read `source` / `hospital_id`.
 
-See `datasets/samples/canonical_schema.csv` for one example row per track.
+See `docs/canonical_schema.md` (columns only — no rows are shipped).
 
 | Group | Columns | Who consumes them |
 |---|---|---|
@@ -29,7 +29,7 @@ Hourly vitals: `vitals_timeseries.csv` keyed by `patient_id`, `hour`.
 1. Do **not** drop incomplete rows before Escalation has seen them.
 2. Impute for *scoring* only. Record every filled field.
 3. qSOFA: +1 RR ≥ 22, +1 SBP ≤ 100, +1 altered mentation.
-4. SOFA-lite is a teaching proxy — say so in the paper.
+4. SOFA-lite is a teaching proxy — say so in the comparison paper.
 5. Clip or flag physiologic impossibilities in QC, not silently in the imputer.
 
 **Challenge.** Write `qsofa_points(row)` and a test *before* you generate 900 synthetic patients.
@@ -56,4 +56,4 @@ Split: stratified 75/25, seed from YAML. Median impute all models; scale only LR
 
 - Synthetic sepsis AUROC should be strong but **not** 1.0.
 - Cardio AUROC can be modest; discuss calibration vs PCE, do not claim a new equation.
-- MIMIC demo is too small for a pivotal external test.
+- Full MIMIC-IV is still single-center; it is not a multi-site prospective trial.

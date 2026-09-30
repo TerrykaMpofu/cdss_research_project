@@ -1,3 +1,0 @@
-This folder is STUDENT_cdss_agentic_ai_project: documentation + stubs.
-It is not a finished CDSS. Start at START_HERE.md.
-The current full-implementation repo was not copied.

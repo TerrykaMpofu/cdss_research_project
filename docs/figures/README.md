@@ -12,7 +12,7 @@ python scripts/generate_diagrams.py
 | `01_environment_setup.png` | Colab + venv + config |
 | `02_sepsis_sage_sequence.png` | Acute columns |
 | `03_cardioguard_sequence.png` | Chronic columns |
-| `04_data_intake.png` | UCI / MIMIC demo / synthetic |
+| `04_data_intake.png` | Data sources (you will use **full** MIMIC-IV; figure still shows the intake pattern) |
 | `05_sepsis_sage_agents.png` | Eight-agent flow (ICU) |
 | `06_cardioguard_agents.png` | Eight-agent flow (CV) |
 | `07_train_validate_test_evaluate.png` | Model vs agent metrics |

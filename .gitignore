@@ -21,11 +21,14 @@ env/
 .idea/
 *.swp
 
-# Data and trained artifacts (regenerate locally)
+# Data and trained artifacts — students add datasets locally.
+# Full MIMIC-IV is large and PhysioNet DUA typically forbids GitHub redistribution.
 artifacts/
-datasets/raw/
-datasets/mimic-iv-demo/
-datasets/processed/
+datasets/**
+!datasets/README.md
+*.csv
+*.csv.gz
+*.parquet
 *.pkl
 *.joblib
 *.pt

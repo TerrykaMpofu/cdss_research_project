@@ -23,6 +23,18 @@
 | Audit / change-control | JSONL you own | | | | |
 | Accessibility for SAT5141 | | | | | |
 
+## ROI and integration parameters (fill)
+
+| Parameter | Open-source build | Enterprise platform you contrast |
+|---|---|---|
+| License / seat cost (Year 1) | | |
+| LLM token budget for 10k explanations | | |
+| Engineer time to add a new tool | | |
+| BAA / HIPAA available | No (prototype) | |
+| EHR / FHIR write-back | Not implemented | |
+| Other apps you could integrate (portal, paging, audit warehouse) | | |
+| Lock-in if you leave the vendor | Low (your JSONL + YAML) | |
+
 ## Required discussion prompts
 
 1. Which axis would stop a hospital from deploying *this* Colab demo even if AUROC looked strong?

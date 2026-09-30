@@ -3,9 +3,73 @@
 # Numbers below are STARTING defaults from the reference design. You must be
 # able to justify each cutoff in the paper (Sepsis-3 / ACC-AHA context).
 # =============================================================================
-# =============================================================================
-# CDSS Agentic AI — central configuration
-# Edit this file rather than hard-coding thresholds in Python.
+#
+# A .yaml file like this one acts as the control panel for your agentic AI
+# system — it tells the agents what to look for, what thresholds count as
+# dangerous, and what to do when something crosses that line, all without
+# touching the Python code itself.
+#
+# Why YAML instead of hard-coded values
+# -------------------------------------
+# Instead of burying numbers like "0.35" or "7.5%" inside your Python scripts,
+# you put them in one readable text file. That means when you (or a reviewer)
+# want to change a threshold, tune a model, or swap a data source, you edit
+# one document instead of hunting through source code. It also makes your
+# paper's methodology auditable — every clinical cutoff traces back to a
+# labeled line in this file rather than a hidden variable.
+#
+# What each section is doing for acute vs. chronic care
+# -----------------------------------------------------
+# Sepsis-SAGE (acute track) is built around speed and freshness. The
+# verification block enforces that vitals can't be older than 4 hours and
+# labs no older than 24 hours before the agent trusts them — this mirrors
+# real ICU deterioration logic, where a lactate from yesterday shouldn't
+# drive today's alert. The escalation block sets sepsis_high_risk: 0.35,
+# meaning once the model's calibrated probability of sepsis crosses 35%,
+# the agent escalates; between 0.20 and 0.35 it's "ambiguous" and likely
+# needs human review. These numbers are meant to be justified against the
+# Sepsis-3 clinical criteria in your paper, not just picked arbitrarily.
+#
+# CardioGuard (chronic track) is built around stability and long-term risk.
+# Because ASCVD risk doesn't change hour to hour, max_visit_age_days: 365
+# allows data up to a year old, and the escalation threshold
+# cardio_high_risk: 0.075 reflects the traditional ACC/AHA 7.5% ten-year
+# risk cutoff historically used to consider starting a statin. An
+# "intermediate" band (5–7.5%) is called out separately because clinical
+# guidelines treat that zone differently (shared decision-making rather
+# than automatic action).
+#
+# The shared agent workflow
+# -------------------------
+# Both tracks run through the same five-step pipeline defined under agents:
+# observe (pull vitals/labs), verify (check the data isn't stale or
+# incomplete), score (run the ML model), escalate (compare score to your
+# thresholds), and record (log everything to decision_audit.jsonl for
+# traceability). Two safety valves matter here: auto_act_below: 0.20 keeps
+# the agent from taking any autonomous action on genuinely low-risk cases,
+# and route_drug_interaction_to_human: true forces a person into the loop
+# whenever a medication conflict is detected — the config is essentially
+# encoding "never let the AI make a final call on high-stakes or ambiguous
+# decisions alone."
+#
+# Codes, models, and explanations
+# -------------------------------
+# The codes section maps each track to real-world billing/clinical
+# vocabularies (ICD-10 diagnoses, RxNorm drugs, CPT procedures like the
+# lipid panel and HbA1c test), so the system's outputs are interoperable
+# with actual EHR data rather than abstract labels. The models section
+# picks which algorithm is "primary" for each track (XGBoost for sepsis,
+# random forest for cardio) while still training alternatives for
+# comparison. Finally, explanation.shap_max_features: 8 caps how many
+# contributing factors the agent shows a clinician when justifying a
+# score, using plain-language SHAP explanations rather than raw
+# statistical output.
+#
+# The YAML file separates clinical policy (what counts as risky, what data
+# is trustworthy, when humans must intervene) from the engineering (how
+# the model is built), which is exactly the design pattern expected when
+# you're asked to justify each cutoff against Sepsis-3 and ACC-AHA
+# guidance in your write-up.
 # =============================================================================
 
 project:
@@ -20,23 +84,22 @@ paths:
   data_dir: datasets
   raw_dir: datasets/raw
   processed_dir: datasets/processed
-  mimic_dir: datasets/mimic-iv-demo
+  mimic_dir: datasets/mimic-iv      # FULL MIMIC-IV (you download; not shipped)
   models_dir: artifacts/models
   logs_dir: artifacts/logs
   audit_log: artifacts/logs/decision_audit.jsonl
   human_review_queue: artifacts/logs/human_review_queue.jsonl
 
 # -----------------------------------------------------------------------------
-# Data sources
-# MIMIC-IV Clinical Database Demo is open (no credentialing). Full MIMIC-IV
-# requires PhysioNet CITI training and is NOT downloaded by default.
-# Synthetic multi-hospital EHR is always generated so the pipeline runs offline.
-# UCI medical datasets calibrate the synthetic generator (no PHI).
+# Data sources — NOTHING is shipped. You add:
+#   full MIMIC-IV (PhysioNet + CITI + DUA) for Sepsis-SAGE
+#   synthetic multi-hospital EHR (you generate)
+#   UCI tables (you download) and optional Synthea
 # -----------------------------------------------------------------------------
 data:
-  mimic_iv_demo_version: "2.2"
-  mimic_iv_demo_base_url: "https://physionet.org/files/mimic-iv-demo/2.2"
-  download_mimic: true
+  use_full_mimic: true
+  mimic_iv_version: "2.2"          # cite the version you actually download
+  allow_synthetic_fallback: true   # Colab / no PhysioNet credential yet
   download_uci: true
   n_synthetic_patients: 900
   n_timeseries_hours: 24
@@ -61,6 +124,8 @@ data:
 
 # -----------------------------------------------------------------------------
 # Clinical coding (syllabus: report diagnosis / procedure / drug codes)
+# Maps each track to EHR vocabularies so outputs are interoperable with
+# real records rather than abstract labels.
 # -----------------------------------------------------------------------------
 codes:
   sepsis_icd10: ["A41.9", "A41.01", "A41.02", "R65.20", "R65.21"]
@@ -72,6 +137,10 @@ codes:
 
 # -----------------------------------------------------------------------------
 # ML models
+# "primary" is the algorithm agents call as a tool. The other names are
+# trained so you can compare them in Layer A of the paper.
+#   Sepsis-SAGE primary: XGBoost (acute, non-linear labs/vitals)
+#   CardioGuard primary: random forest (chronic ASCVD-style features)
 # -----------------------------------------------------------------------------
 models:
   test_size: 0.25
@@ -121,30 +190,41 @@ models:
 
 # -----------------------------------------------------------------------------
 # Agent policy (observe → verify → score → escalate → record)
+# Shared workflow for BOTH tracks. Orchestrators call the same .run(state)
+# methods; only the thresholds below differ by acute vs chronic care.
 # -----------------------------------------------------------------------------
 agents:
   orchestrator: langgraph      # langgraph | sequential | crew
   verification:
-    # Sepsis: labs/vitals must be recent enough to trust a deterioration flag
+    # Sepsis-SAGE (acute): speed and freshness. A lactate from yesterday
+    # should not drive today's ICU alert. Justify against Sepsis-3.
     max_lab_age_hours: 24
     max_vital_age_hours: 4
     min_complete_ratio: 0.75
     required_vitals: [heart_rate, resp_rate, temperature, sbp]
     required_labs_sepsis: [wbc, lactate, creatinine, platelets]
-    # Cardio: stale outpatient data should not drive a 10-year risk decision
+    # CardioGuard (chronic): stability. ASCVD risk does not change hour
+    # to hour, so a visit up to one year old may still be usable.
     max_visit_age_days: 365
     required_labs_cardio: [total_chol, hdl]
   escalation:
-    # Sepsis early-warning: calibrated probability of deterioration / sepsis
+    # Sepsis-SAGE: calibrated P(sepsis). ≥ 0.35 escalates; 0.20–0.35 is
+    # ambiguous and should go to human review. Justify vs Sepsis-3.
     sepsis_high_risk: 0.35
     sepsis_ambiguous: [0.20, 0.35]
-    # ACC/AHA 10-year ASCVD: 7.5% is the historical statin-consideration cut
+    # CardioGuard: ACC/AHA 10-year ASCVD. 7.5% is the historical
+    # statin-consideration cut. 5–7.5% is shared decision-making, not
+    # automatic action.
     cardio_high_risk: 0.075
     cardio_intermediate: 0.050
+    # Safety valves: never let the AI make a final call on high-stakes
+    # or ambiguous decisions alone. auto_acted must stay False in code.
     auto_act_below: 0.20
     route_incomplete_to_human: true
     route_drug_interaction_to_human: true
   explanation:
+    # Cap how many SHAP drivers the clinician sees; use plain language
+    # rather than raw statistical output.
     shap_max_features: 8
     language: plain            # plain | technical
   qc:
@@ -154,6 +234,7 @@ agents:
 
 # -----------------------------------------------------------------------------
 # LLM backends for rationale generation + multi-turn clinician chat
+# LLMs narrate structured state. They do NOT choose escalation.route.
 # -----------------------------------------------------------------------------
 llm:
   provider: mock               # mock | openai | ollama | huggingface

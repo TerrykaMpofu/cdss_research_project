@@ -2,7 +2,7 @@
 
 This project is not “train a model and report AUROC.” It is a **two-track research comparison** of agentic CDS: acute sepsis-style deterioration versus chronic cardiovascular risk, plus a **policy comparison** of open-source versus enterprise agent platforms.
 
-Write your answers in the papers. Each hypothesis below names **what evidence would support or refute it**.
+Write your answers in the comparison paper (`docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md`). Each hypothesis below names **what evidence would support or refute it**.
 
 ---
 
@@ -75,7 +75,7 @@ Write your answers in the papers. Each hypothesis below names **what evidence wo
 
 ---
 
-## Success criteria (put these in both papers)
+## Success criteria (put these in the comparison paper)
 
 | Criterion | Minimum bar |
 |---|---|

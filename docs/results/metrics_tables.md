@@ -28,3 +28,11 @@
 |---|---|---|
 | Official (verify → impute) | | |
 | Swapped (impute → verify) | | |
+
+
+## Measure frequency and cost (syllabus)
+
+| Track | Measure | Assessment frequency (cite) | Cost / burden (cite) |
+|---|---|---|---|
+| Sepsis-SAGE | | | |
+| CardioGuard | | | |

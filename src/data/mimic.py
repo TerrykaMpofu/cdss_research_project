@@ -1,11 +1,16 @@
-"""MIMIC-IV Clinical Database Demo only (no credentialing). Map to canonical columns.
+"""Map **full MIMIC-IV** (credentialed PhysioNet download) to the canonical schema.
 
-Do not download full MIMIC-IV.
+Students add the data under datasets/mimic-iv/. This repo ships no MIMIC files.
+See docs/guides/datasets_and_mimic_iv.md.
+
+Challenge: list the hosp/icu tables you need before you write a single join.
 """
 
-def download_mimic_demo(cfg):
-    raise NotImplementedError("Optional; fail soft if PhysioNet is unreachable")
+def ensure_mimic_available(cfg):
+    """Raise a clear error if datasets/mimic-iv is missing; do not download credentials here."""
+    raise NotImplementedError
 
 
 def map_mimic_to_canonical(cfg):
-    raise NotImplementedError("Same columns as synthetic patients")
+    """Return a DataFrame with docs/canonical_schema.md columns + provenance ids."""
+    raise NotImplementedError

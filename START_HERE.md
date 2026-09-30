@@ -18,7 +18,7 @@ If a command in those guides fails here, that is expected until you implement th
 - Architecture figures `docs/figures/00`–`09` (same color key on every figure)
 - Guides under `docs/guides/` for tools, data, agents, LLMs, HITL, and evaluation
 - Hypotheses and research goals (`docs/hypotheses_and_research_goals.md`)
-- Paper and slide **outlines** with prompts (not finished writing)
+- **One** comparison-paper outline plus slide outline with prompts (not finished writing)
 - Enterprise vs open-source memo **scaffold** (you write the one page)
 - Commented `config/config.yaml` (policy lives here, not in Python)
 
@@ -32,6 +32,7 @@ If a command in those guides fails here, that is expected until you implement th
 
 **Not included on purpose**
 
+- Any patient-level **datasets** (full MIMIC-IV, UCI, synthetic outputs, drug tables)
 - Trained `.joblib` models
 - A working LangGraph graph
 - A finished Gradio app
@@ -44,8 +45,7 @@ See the full map in `STUDENT_BUILD_GUIDE.md`. Minimum new writing:
 ```text
 YOU CREATE / REWRITE
 ├── README.md                          (grader-facing story)
-├── docs/paper/Sepsis_SAGE_Paper.md
-├── docs/paper/CardioGuard_Paper.md
+├── docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md
 ├── docs/annotated_bibliography.md
 ├── docs/codes_inventory.md
 ├── docs/enterprise_vs_opensource_memo.md
@@ -64,11 +64,16 @@ YOU IMPLEMENT
 ├── src/main.py
 └── tests/ — make specification tests pass
 
-YOU GENERATE (do not commit secrets)
+YOU ADD / GENERATE (do not commit secrets or DUA-restricted files)
+├── datasets/mimic-iv/             (full MIMIC-IV — you obtain)
+├── datasets/raw/uci/              (you download)
+├── datasets/reference/drug_interactions.csv
 ├── datasets/processed/patients_canonical.csv
 ├── artifacts/models/*_primary.joblib
 └── artifacts/logs/{decision_audit,human_review_queue}.jsonl
 ```
+
+The paper is **one** document: both projects plus a comparison of agentic AI for acute vs chronic conditions. Do not write a second track paper.
 
 ## 3. Suggested work order
 
@@ -83,7 +88,7 @@ YOU GENERATE (do not commit secrets)
 7  HITL GUI: alerts → clinician Approve / Modify / Deny
 8  Evaluate: model layer + agent layer + acute vs chronic
 9  Enterprise vs open-source memo
-10 Paper, slides, .mp4, rewrite README
+10 Comparison paper, slides, .mp4, rewrite README
 ```
 
 After **every** numbered block, answer the **Challenge questions** in that section of `STUDENT_BUILD_GUIDE.md` in `docs/results/challenge_log.md` (create it). Graders should see that you verified, not only that you coded.
@@ -107,8 +112,8 @@ Sepsis-SAGE figures use a **deep red** header (acute). CardioGuard uses **navy**
 1. **Verification runs on the raw row, before imputation.** If you impute first, missing lactate becomes “complete” and the trust-check is fake.
 2. **`auto_acted` is always `False`.** Incomplete, stale, high-risk, ambiguous, QC-fail, or major interaction cases go to the human-review queue.
 3. The GUI is the clinical decision surface: **Approve**, **Modify**, or **Deny**. The JSONL audit row is the source of truth, not the LLM paragraph.
-4. MIMIC-IV **demo** only (no credentialing). Do not download full MIMIC-IV.
-5. No PHI. Synthetic + open demo only.
+4. **Full MIMIC-IV** is in scope (CITI + DUA). Do not commit raw MIMIC files if the DUA forbids it. See `docs/guides/datasets_and_mimic_iv.md`.
+5. No extra PHI. Synthetic / Synthea / UCI are the non-credentialed paths. Full MIMIC is de-identified under PhysioNet rules — treat it as restricted.
 
 ## 6. If you get stuck
 

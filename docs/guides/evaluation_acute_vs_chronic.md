@@ -2,6 +2,8 @@
 
 **Figure:** `07_train_validate_test_evaluate.png`
 
+Required output keys live in `src/eval/evaluate.py` (`LAYER_A_KEYS`, `LAYER_B_KEYS`) and `compare_acute_vs_chronic()`.
+
 Kehkashan 2026 and Liu 2026: papers that only report AUROC miss routing and safety.
 
 ---
@@ -45,8 +47,10 @@ Ask:
 
 **You must not claim** “agents beat XGBoost.” **You may claim** “agents verified, escalated, and recorded on incomplete data; the learner’s AUROC is reported separately.”
 
+Put both tracks and the comparison table in the **one** comparison paper: `docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md`.
+
 ---
 
 ## Ablation for H1
 
-Swap `NODE_ORDER` once in a scratch script (do not ship the swap). Same incomplete vignette. Report both routes in the paper.
+Swap `NODE_ORDER` once in a scratch script (do not ship the swap). Same incomplete vignette. Report both routes in the comparison paper.

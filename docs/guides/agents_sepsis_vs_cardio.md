@@ -58,4 +58,4 @@ Suggested vignettes (put in `tests/`):
 | Top 3 reason codes | | | |
 | Comparator disagreement rate | | | |
 
-Paste the filled table into both papers’ discussion.
+Paste the filled table into the comparison paper’s discussion (`docs/paper/Comparison of Sepsis_SAGE_vs_CardioGuard_Paper.md`, section 6).

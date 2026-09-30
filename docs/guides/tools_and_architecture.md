@@ -24,10 +24,11 @@ Training happens **before** live infer in a real week plan (Segment 4 before 5),
 |---|---|---|
 | `src/data/uci.py` | Cohort build | Public tables calibrate synthetic *distributions* |
 | `src/data/synthetic.py` | Always (offline) | Multi-hospital rows + intentional missing/stale cases |
-| `src/data/mimic.py` | If PhysioNet reachable | Map demo ICU tables onto the **same** canonical columns |
-| `src/data/loaders.py` | `download` CLI | Concatenate, write `patients_canonical.csv` |
+| `src/data/mimic.py` | After you obtain full MIMIC-IV | Map hosp/icu tables onto the canonical columns |
+| `src/data/provenance.py` | Before imputation | Identity, source, join keys, freshness stamps |
+| `src/data/loaders.py` | `download` / `build_cohort` | Concatenate, write `patients_canonical.csv` |
 | `src/utils/codes.py` | Reporting + treatment | Teaching ICD-10 / CPT / RxNorm dictionaries |
-| `datasets/reference/drug_interactions.csv` | Treatment agent | Small pairwise safety table |
+| `datasets/reference/drug_interactions.csv` | Treatment agent | **You create** this teaching table and cite it |
 
 **Challenge.** If `source` and `hospital_id` are missing, can Verification honestly claim provenance? Implement a fail-closed check.
 
