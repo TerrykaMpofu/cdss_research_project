@@ -84,22 +84,26 @@ paths:
   data_dir: datasets
   raw_dir: datasets/raw
   processed_dir: datasets/processed
-  mimic_dir: datasets/mimic-iv-demo   # THIS WILL HAVE TO BE CHANGED. CURRENTLY USING DEMO. -- # FULL MIMIC-IV (you download; not shipped)
+  mimic_dir: datasets/mimic-iv           # FULL MIMIC-IV later (CITI + DUA)
+  mimic_demo_dir: datasets/mimic-iv-demo # Week 6: open PhysioNet DEMO (~100 ICU patients)
+  sqlite_db: artifacts/cdss_week6.sqlite # teaching database for the canonical cohort
   models_dir: artifacts/models
   logs_dir: artifacts/logs
   audit_log: artifacts/logs/decision_audit.jsonl
   human_review_queue: artifacts/logs/human_review_queue.jsonl
 
 # -----------------------------------------------------------------------------
-# Data sources — NOTHING is shipped. You add:
-#   full MIMIC-IV (PhysioNet + CITI + DUA) for Sepsis-SAGE
-#   synthetic multi-hospital EHR (you generate)
-#   UCI tables (you download) and optional Synthea
+# Data sources — NOTHING is shipped.
+# Week 6 uses the MIMIC-IV *demo* (no credentialing) + synthetic EHR + SQLite.
+# Flip use_full_mimic to true after you have a PhysioNet DUA (later weeks).
 # -----------------------------------------------------------------------------
 data:
-  use_full_mimic: false
-  mimic_iv_version: "2.2"          # cite the version you actually download
-  allow_synthetic_fallback: true   # Colab / no PhysioNet credential yet
+  use_full_mimic: false            # Week 6: false. Full MIMIC is later-week work.
+  use_mimic_demo: true             # open 100-patient demo; no CITI required
+  mimic_iv_version: "2.2"
+  mimic_iv_demo_version: "2.2"
+  mimic_iv_demo_base_url: "https://physionet.org/files/mimic-iv-demo/2.2"
+  allow_synthetic_fallback: true   # always generate CardioGuard; also fill sepsis if demo missing
   download_uci: true
   n_synthetic_patients: 900
   n_timeseries_hours: 24
