@@ -13,15 +13,14 @@ During development, this project uses the MIMIC-IV Demo dataset.
 Later, the same code can be used with the full MIMIC-IV dataset
 by changing the mimic_dir path in config/config.yaml.
 
-The first tables we load are:
+The first tables loaded are:
 
 1. patients.csv.gz
 2. admissions.csv.gz
 3. icustays.csv.gz
 
 These tables allow us to understand the relationship between
-patients, hospital admissions, and ICU stays before we begin
-working with larger event tables such as chartevents.
+patients, hospital admissions, and ICU stays.
 """
 
 from pathlib import Path
