@@ -84,7 +84,7 @@ paths:
   data_dir: datasets
   raw_dir: datasets/raw
   processed_dir: datasets/processed
-  mimic_dir: datasets/mimic-iv      # FULL MIMIC-IV (you download; not shipped)
+  mimic_dir: datasets/mimic-iv-demo   # THIS WILL HAVE TO BE CHANGED. CURRENTLY USING DEMO. -- # FULL MIMIC-IV (you download; not shipped)
   models_dir: artifacts/models
   logs_dir: artifacts/logs
   audit_log: artifacts/logs/decision_audit.jsonl
