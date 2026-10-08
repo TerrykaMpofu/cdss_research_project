@@ -97,7 +97,7 @@ paths:
 #   UCI tables (you download) and optional Synthea
 # -----------------------------------------------------------------------------
 data:
-  use_full_mimic: true
+  use_full_mimic: false
   mimic_iv_version: "2.2"          # cite the version you actually download
   allow_synthetic_fallback: true   # Colab / no PhysioNet credential yet
   download_uci: true
