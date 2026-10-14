@@ -74,7 +74,6 @@ def ensure_dirs(cfg: Dict[str, Any]) -> None:
         if rel:
             (root / rel).mkdir(parents=True, exist_ok=True)
 
-
 def resolve_path(cfg: Dict[str, Any], key: str) -> Path:
     """Resolve a paths.<key> value against the project root."""
     rel = cfg.get("paths", {}).get(key, key)
