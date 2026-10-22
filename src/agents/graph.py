@@ -1,21 +1,19 @@
-"""Orchestrator: sequential first, then LangGraph, optional Crew wrapper.
+"""Agent orchestration for the CDSS project.
 
-NODE_ORDER is load-bearing. Verification MUST precede preprocessing.
-
-Challenge
----------
-1. Export NODE_ORDER as a list of strings matching src/agents/*.py roles.
-2. run_sequential merges each agent's run() dict into state.
-3. compile_langgraph is optional; on import/invoke error, fall back to sequential.
+Week 7 defines the pipeline structure.
+Week 8 will implement sequential agent execution.
 """
 
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-NODE_ORDER: List[str] = [
-    # TODO: fill in the eight node names in the required order
-]
+from src.agents.architecture import NODE_ORDER
+
+#  NODE_ORDER: List[str] = [
+#     # TODO: fill in the eight node names in the required order
+# ]
+
 
 
 class AgentPipeline:
@@ -27,4 +25,7 @@ class AgentPipeline:
         raise NotImplementedError("Wire sequential (required) then LangGraph (optional)")
 
     def run_sequential(self, state: Dict[str, Any]) -> Dict[str, Any]:
-        raise NotImplementedError("for name in NODE_ORDER: merge(agent.run(state))")
+        order = " → ".join(NODE_ORDER)
+        raise NotImplementedError(
+            f"Week 8 implements this loop: {order}. Week 7 only fixes the order."
+        )

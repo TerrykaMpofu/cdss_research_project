@@ -98,8 +98,8 @@ paths:
 # Flip use_full_mimic to true after you have a PhysioNet DUA (later weeks).
 # -----------------------------------------------------------------------------
 data:
-  use_full_mimic: false            # Week 6: false. Full MIMIC is later-week work.
-  use_mimic_demo: true             # open 100-patient demo; no CITI required
+  use_full_mimic: true           # Week 6: false. Full MIMIC is later-week work.
+  use_mimic_demo: false             # open 100-patient demo; no CITI required
   mimic_iv_version: "2.2"
   mimic_iv_demo_version: "2.2"
   mimic_iv_demo_base_url: "https://physionet.org/files/mimic-iv-demo/2.2"
@@ -255,3 +255,21 @@ conversation:
   memory: buffer               # buffer | summary
   max_turns: 20
   max_history_tokens: 4000
+
+
+# -----------------------------------------------------------------------------
+# Week 7 — PostgreSQL holding full MIMIC-IV.
+# Host, port, database, and user may live here. The password must not.
+# Override any of these with MIMIC_DB_HOST, MIMIC_DB_PORT, MIMIC_DB_NAME,
+# MIMIC_DB_USER, and MIMIC_DB_PASSWORD in the environment or .env.
+# -----------------------------------------------------------------------------
+postgres:
+  enabled: true
+  host: localhost
+  port: 5432
+  dbname: mimiciv
+  user: mimic
+  hosp_schema: mimiciv_hosp
+  icu_schema: mimiciv_icu
+  derived_schema: mimiciv_derived   # optional; concepts such as sepsis3 / sofa
+  cdss_schema: cdss                 # UCI moments + synthetic CardioGuard, same database
