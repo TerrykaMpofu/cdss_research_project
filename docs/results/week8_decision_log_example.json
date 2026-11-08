@@ -1,0 +1,175 @@
+[
+  {
+    "patient_id": "TEACH_S_COMPLETE",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring"
+    ],
+    "verification": {
+      "ok": true,
+      "missing": [],
+      "stale": [],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": 3
+    },
+    "risk": {
+      "probability": 0.27563419938087463,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 3
+    },
+    "auto_acted": false,
+    "week8_stopped_before": "diagnosis"
+  },
+  {
+    "patient_id": "TEACH_S_MISSING_LACTATE",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring"
+    ],
+    "verification": {
+      "ok": false,
+      "missing": [
+        "lactate"
+      ],
+      "stale": [],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [
+        "lactate"
+      ],
+      "qsofa": 2
+    },
+    "risk": {
+      "probability": 0.6803452372550964,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 2
+    },
+    "auto_acted": false,
+    "week8_stopped_before": "diagnosis"
+  },
+  {
+    "patient_id": "TEACH_S_STALE_VITALS",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring"
+    ],
+    "verification": {
+      "ok": false,
+      "missing": [],
+      "stale": [
+        "vitals"
+      ],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": 0
+    },
+    "risk": {
+      "probability": 0.10937973856925964,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 0
+    },
+    "auto_acted": false,
+    "week8_stopped_before": "diagnosis"
+  },
+  {
+    "patient_id": "TEACH_C_COMPLETE",
+    "track": "cardioguard",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring"
+    ],
+    "verification": {
+      "ok": true,
+      "missing": [],
+      "stale": [],
+      "imputed": false,
+      "track": "cardioguard"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": null
+    },
+    "risk": {
+      "probability": 0.4227839019878424,
+      "model_name": "random_forest",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/cardioguard_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "pce": 0.32912317415893066
+    },
+    "auto_acted": false,
+    "week8_stopped_before": "diagnosis"
+  },
+  {
+    "patient_id": "TEACH_C_STALE_VISIT",
+    "track": "cardioguard",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring"
+    ],
+    "verification": {
+      "ok": false,
+      "missing": [],
+      "stale": [
+        "visit"
+      ],
+      "imputed": false,
+      "track": "cardioguard"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": null
+    },
+    "risk": {
+      "probability": 0.30603086816348934,
+      "model_name": "random_forest",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/cardioguard_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "pce": 0.13961287812238776
+    },
+    "auto_acted": false,
+    "week8_stopped_before": "diagnosis"
+  }
+]

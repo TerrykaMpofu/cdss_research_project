@@ -1,14 +1,16 @@
-"""Call the trained model tool; on cardio also run PCE and disagreement.
 
-Challenge: write a unit test for this agent before you implement run().
-See docs/guides/tools_and_architecture.md and STUDENT_BUILD_GUIDE.md Segment 5.
-"""
+"""Load the Week 6 model and predict patient risk."""
 
 from __future__ import annotations
 
-from typing import Any, Dict
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+import pandas as pd
 
 from src.agents.base import BaseAgent
+from src.models.pce import pce_risk
+from src.utils.config import resolve_path
 
 
 class RiskScoringAgent(BaseAgent):
@@ -16,4 +18,70 @@ class RiskScoringAgent(BaseAgent):
     role = "risk_scoring"
 
     def run(self, state: Dict[str, Any]) -> Dict[str, Any]:
-        raise NotImplementedError("RiskScoringAgent.run — implement using config/config.yaml")
+        patient = self._patient(state)
+        track = self._track(state)
+        prepared = state.get("preprocessing") or {}
+        features = list(prepared.get("features") or [])
+
+        model_path = resolve_path(self.cfg, "models_dir") / f"{track}_primary.joblib"
+        loaded = _load_tool(model_path)
+
+        probability: Optional[float] = None
+        error = None
+        model_name = None
+
+        if loaded is None:
+            error = f"model tool missing: {model_path}"
+        else:
+            model_name = loaded.get("model_name") or loaded.get("primary_name")
+            names = list(loaded.get("feature_names") or features)
+            frame = pd.DataFrame([{name: patient.get(name) for name in names}])
+
+            try:
+                probability = float(loaded["pipeline"].predict_proba(frame)[0, 1])
+            except Exception as exc:
+                error = f"{type(exc).__name__}: {exc}"
+
+        payload: Dict[str, Any] = {
+            "probability": probability,
+            "model_name": model_name,
+            "tool": "joblib.load",
+            "tool_path": str(model_path),
+            "tool_ok": error is None,
+            "error": error,
+            "threshold": _threshold(self.cfg, track),
+        }
+
+        if track == "sepsis_sage":
+            payload["qsofa"] = prepared.get("qsofa")
+        else:
+            try:
+                payload["pce"] = float(pce_risk(patient)["probability"])
+            except Exception as exc:
+                payload["pce"] = None
+                payload["pce_error"] = f"{type(exc).__name__}: {exc}"
+
+        return {"risk": payload}
+
+
+def _threshold(cfg: Dict[str, Any], track: str) -> float:
+    escalation = ((cfg.get("agents") or {}).get("escalation") or {})
+
+    if track == "sepsis_sage":
+        return float(escalation.get("sepsis_high_risk", 0.35))
+
+    return 0.50
+
+
+def _load_tool(path: Path) -> Optional[Dict[str, Any]]:
+    if not path.is_file():
+        return None
+
+    import joblib
+
+    bundle = joblib.load(path)
+
+    if not isinstance(bundle, dict) or "pipeline" not in bundle:
+        return None
+
+    return bundle

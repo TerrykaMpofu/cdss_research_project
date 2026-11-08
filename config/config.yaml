@@ -84,23 +84,25 @@ paths:
   data_dir: datasets
   raw_dir: datasets/raw
   processed_dir: datasets/processed
-  mimic_dir: datasets/mimic-iv           # FULL MIMIC-IV later (CITI + DUA)
-  mimic_demo_dir: datasets/mimic-iv-demo # Week 6: open PhysioNet DEMO (~100 ICU patients)
-  sqlite_db: artifacts/cdss_week6.sqlite # teaching database for the canonical cohort
+  mimic_dir: datasets/mimic-iv           # Week 8: local MIMIC-IV 3.1 (gitignored)
+  mimic_demo_dir: datasets/mimic-iv-demo # unused in Week 7 (full MIMIC only)
+  sqlite_db: artifacts/cdss_week6.sqlite # Week 6 file only. Week 7 does not use it.
+  # Week 7 database is Postgres. Password is MIMIC_DB_PASSWORD in .env.
   models_dir: artifacts/models
   logs_dir: artifacts/logs
   audit_log: artifacts/logs/decision_audit.jsonl
   human_review_queue: artifacts/logs/human_review_queue.jsonl
 
 # -----------------------------------------------------------------------------
-# Data sources — NOTHING is shipped.
-# Week 6 uses the MIMIC-IV *demo* (no credentialing) + synthetic EHR + SQLite.
-# Flip use_full_mimic to true after you have a PhysioNet DUA (later weeks).
+# Data sources — patient rows are not shipped in git.
+# Week 7 uses one PostgreSQL database. Full MIMIC-IV is mimiciv_hosp /
+# mimiciv_icu. UCI moments and the synthetic CardioGuard cohort are the
+# cdss schema in that same database. The demo is not a Week 7 source.
 # -----------------------------------------------------------------------------
 data:
-  use_full_mimic: true           # Week 6: false. Full MIMIC is later-week work.
-  use_mimic_demo: false             # open 100-patient demo; no CITI required
-  mimic_iv_version: "2.2"
+  use_full_mimic: true
+  use_mimic_demo: false            # Week 7: full MIMIC-IV only
+  mimic_iv_version: "3.1"
   mimic_iv_demo_version: "2.2"
   mimic_iv_demo_base_url: "https://physionet.org/files/mimic-iv-demo/2.2"
   allow_synthetic_fallback: true   # always generate CardioGuard; also fill sepsis if demo missing
@@ -255,7 +257,6 @@ conversation:
   memory: buffer               # buffer | summary
   max_turns: 20
   max_history_tokens: 4000
-
 
 # -----------------------------------------------------------------------------
 # Week 7 — PostgreSQL holding full MIMIC-IV.

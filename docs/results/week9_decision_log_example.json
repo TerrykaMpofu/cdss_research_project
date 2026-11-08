@@ -1,0 +1,372 @@
+[
+  {
+    "patient_id": "TEACH_S_COMPLETE",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": true,
+      "missing": [],
+      "stale": [],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": 3
+    },
+    "risk": {
+      "probability": 0.27563419938087463,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 3
+    },
+    "escalation": {
+      "route": "human_review",
+      "reasons": [
+        "sepsis_ambiguous",
+        "qsofa_at_least_2"
+      ],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "shap_tree",
+      "plain_language": "Route human_review. Reasons: sepsis_ambiguous, qsofa_at_least_2. sepsis_sage: model probability 0.276. Comparator=3. lactate=3.40 raised the score (+1.256). wbc=16.20 lowered the score (-0.574). creatinine=1.60 lowered the score (-0.484). platelets=140.00 lowered the score (-0.403). sbp=88.00 lowered the score (-0.368). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "human_review"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  },
+  {
+    "patient_id": "TEACH_S_MISSING_LACTATE",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": false,
+      "missing": [
+        "lactate"
+      ],
+      "stale": [],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [
+        "lactate"
+      ],
+      "qsofa": 2
+    },
+    "risk": {
+      "probability": 0.6803452372550964,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 2
+    },
+    "escalation": {
+      "route": "human_review",
+      "reasons": [
+        "verification_failed",
+        "sepsis_high_risk",
+        "qsofa_at_least_2"
+      ],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "shap_tree",
+      "plain_language": "Route human_review. Reasons: verification_failed, sepsis_high_risk, qsofa_at_least_2. sepsis_sage: model probability 0.680. Comparator=2. resp_rate=24.00 raised the score (+0.450). creatinine=1.10 raised the score (+0.401). wbc=13.10 raised the score (+0.306). temperature=37.80 raised the score (+0.203). age=71.00 raised the score (+0.130). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "human_review"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  },
+  {
+    "patient_id": "TEACH_S_STALE_VITALS",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": false,
+      "missing": [],
+      "stale": [
+        "vitals"
+      ],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": 0
+    },
+    "risk": {
+      "probability": 0.10937973856925964,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 0
+    },
+    "escalation": {
+      "route": "human_review",
+      "reasons": [
+        "verification_failed"
+      ],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "shap_tree",
+      "plain_language": "Route human_review. Reasons: verification_failed. sepsis_sage: model probability 0.109. Comparator=0. lactate=1.20 lowered the score (-0.387). sbp=124.00 lowered the score (-0.371). wbc=9.40 lowered the score (-0.341). resp_rate=18.00 lowered the score (-0.226). creatinine=0.90 raised the score (+0.153). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "human_review"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  },
+  {
+    "patient_id": "TEACH_C_COMPLETE",
+    "track": "cardioguard",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": true,
+      "missing": [],
+      "stale": [],
+      "imputed": false,
+      "track": "cardioguard"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": null
+    },
+    "risk": {
+      "probability": 0.4227839019878424,
+      "model_name": "random_forest",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/cardioguard_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "pce": 0.32912317415893066
+    },
+    "escalation": {
+      "route": "human_review",
+      "reasons": [
+        "pce_high_risk",
+        "comparator_disagreement"
+      ],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "shap_tree",
+      "plain_language": "Route human_review. Reasons: pce_high_risk, comparator_disagreement. cardioguard: model probability 0.423. Comparator=0.32912317415893066. age=62.00 raised the score (+0.101). sbp=148.00 raised the score (+0.035). a1c=7.10 raised the score (+0.031). hdl=42.00 lowered the score (-0.014). diabetes=1.00 raised the score (+0.011). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "human_review"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  },
+  {
+    "patient_id": "TEACH_C_STALE_VISIT",
+    "track": "cardioguard",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": false,
+      "missing": [],
+      "stale": [
+        "visit"
+      ],
+      "imputed": false,
+      "track": "cardioguard"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": null
+    },
+    "risk": {
+      "probability": 0.30603086816348934,
+      "model_name": "random_forest",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/cardioguard_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.5,
+      "pce": 0.13961287812238776
+    },
+    "escalation": {
+      "route": "human_review",
+      "reasons": [
+        "verification_failed",
+        "pce_high_risk",
+        "comparator_disagreement"
+      ],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "shap_tree",
+      "plain_language": "Route human_review. Reasons: verification_failed, pce_high_risk, comparator_disagreement. cardioguard: model probability 0.306. Comparator=0.13961287812238776. age=70.00 raised the score (+0.099). total_chol=210.00 lowered the score (-0.060). a1c=5.80 raised the score (+0.025). race_aa=1.00 raised the score (+0.020). sex_male=0.00 lowered the score (-0.015). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "human_review"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  },
+  {
+    "patient_id": "TEACH_S_QUIET",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": true,
+      "missing": [],
+      "stale": [],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": 0
+    },
+    "risk": {
+      "probability": 0.017335394397377968,
+      "model_name": "xgboost",
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": true,
+      "error": null,
+      "threshold": 0.35,
+      "qsofa": 0
+    },
+    "escalation": {
+      "route": "observe",
+      "reasons": [],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "shap_tree",
+      "plain_language": "Route observe. Reasons: none. sepsis_sage: model probability 0.017. Comparator=0. resp_rate=14.00 lowered the score (-0.903). age=40.00 lowered the score (-0.785). temperature=36.80 lowered the score (-0.583). sbp=128.00 lowered the score (-0.497). lactate=0.80 lowered the score (-0.384). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "observe"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  },
+  {
+    "patient_id": "TEACH_S_MISSING_MODEL",
+    "track": "sepsis_sage",
+    "source": "teaching_sample",
+    "nodes": [
+      "data_verification",
+      "preprocessing",
+      "risk_scoring",
+      "escalation",
+      "explanation_audit"
+    ],
+    "verification": {
+      "ok": true,
+      "missing": [],
+      "stale": [],
+      "imputed": false,
+      "track": "sepsis_sage"
+    },
+    "preprocessing": {
+      "imputed_fields": [],
+      "qsofa": 3
+    },
+    "risk": {
+      "probability": null,
+      "model_name": null,
+      "tool": "joblib.load",
+      "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
+      "tool_ok": false,
+      "error": "model tool missing: artifacts/models/sepsis_sage_primary.joblib",
+      "threshold": 0.35,
+      "qsofa": 3
+    },
+    "escalation": {
+      "route": "human_review",
+      "reasons": [
+        "tool_failed",
+        "qsofa_at_least_2"
+      ],
+      "auto_acted": false
+    },
+    "explanation": {
+      "method": "unavailable",
+      "plain_language": "Route human_review. The model tool did not return a probability. No score was invented. auto_acted is false.",
+      "hallucination": false,
+      "route_copied_from": "human_review"
+    },
+    "audit": {
+      "written": true,
+      "path": "artifacts/logs/decision_audit.jsonl"
+    },
+    "auto_acted": false
+  }
+]
