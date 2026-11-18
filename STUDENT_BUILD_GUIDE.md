@@ -107,6 +107,8 @@ Create `docs/results/challenge_log.md` and paste a short answer under each **Q**
 
 ## Segment 4 — Train, validate, test models
 
+**Week 6 lab:** `docs/weeks/Week_6_Working_Session.md` (MIMIC-IV demo + SQLite + both baselines).
+
 **Figure:** `07_train_validate_test_evaluate.png`
 
 **You implement:** `src/models/baseline.py`, `neural_net.py`, `timeseries.py`, `pce.py`, `shap_explain.py`, `train.py`.

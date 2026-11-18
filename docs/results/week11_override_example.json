@@ -1,0 +1,337 @@
+{
+  "teaching_cases": [
+    {
+      "patient_id": "TEACH_S_COMPLETE",
+      "track": "sepsis_sage",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": true,
+      "route": "human_review",
+      "reasons": [
+        "sepsis_high_risk",
+        "qsofa_at_least_2"
+      ],
+      "auto_acted": false,
+      "needs_human": true,
+      "override": {
+        "clinician_action": "approve",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl",
+        "diff": null
+      }
+    },
+    {
+      "patient_id": "TEACH_S_MISSING_LACTATE",
+      "track": "sepsis_sage",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": false,
+      "route": "human_review",
+      "reasons": [
+        "verification_failed",
+        "sepsis_high_risk",
+        "qsofa_at_least_2"
+      ],
+      "auto_acted": false,
+      "needs_human": true,
+      "override": {
+        "clinician_action": "modify",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl",
+        "diff": {
+          "request_additional_labs_note": "Redraw lactate; do not treat imputed score as complete."
+        }
+      }
+    },
+    {
+      "patient_id": "TEACH_S_STALE_VITALS",
+      "track": "sepsis_sage",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": false,
+      "route": "human_review",
+      "reasons": [
+        "verification_failed"
+      ],
+      "auto_acted": false,
+      "needs_human": true,
+      "override": {
+        "clinician_action": "deny",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl",
+        "diff": null
+      }
+    },
+    {
+      "patient_id": "TEACH_C_COMPLETE",
+      "track": "cardioguard",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": true,
+      "route": "human_review",
+      "reasons": [
+        "pce_high_risk",
+        "comparator_disagreement"
+      ],
+      "auto_acted": false,
+      "needs_human": true,
+      "override": {
+        "clinician_action": "modify",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl",
+        "diff": {
+          "risk_band_note": "PCE-led intermediate/high discussion",
+          "discussion_points": "Compare PCE 0.329 with model."
+        }
+      }
+    },
+    {
+      "patient_id": "TEACH_C_STALE_VISIT",
+      "track": "cardioguard",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": false,
+      "route": "human_review",
+      "reasons": [
+        "verification_failed",
+        "pce_high_risk",
+        "comparator_disagreement"
+      ],
+      "auto_acted": false,
+      "needs_human": true,
+      "override": {
+        "clinician_action": "deny",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl",
+        "diff": null
+      }
+    },
+    {
+      "patient_id": "TEACH_S_QUIET",
+      "track": "sepsis_sage",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": true,
+      "route": "observe",
+      "reasons": [],
+      "auto_acted": false,
+      "needs_human": false,
+      "override": {
+        "clinician_action": "approve",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl",
+        "diff": null
+      }
+    },
+    {
+      "patient_id": "TEACH_S_MISSING_MODEL",
+      "track": "sepsis_sage",
+      "nodes": [
+        "data_verification",
+        "preprocessing",
+        "risk_scoring",
+        "escalation",
+        "explanation_audit"
+      ],
+      "verification_ok": true,
+      "route": "human_review",
+      "reasons": [
+        "tool_failed",
+        "qsofa_at_least_2"
+      ],
+      "auto_acted": false,
+      "needs_human": true,
+      "override": {
+        "clinician_action": "deny",
+        "path": "C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\logs\\week11_decision_audit.jsonl"
+      }
+    }
+  ],
+  "sample_override_rows": [
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_S_COMPLETE",
+      "track": "sepsis_sage",
+      "source": "teaching_sample",
+      "clinician_action": "approve",
+      "notes": "Agree with human review hold; continue bedside assessment.",
+      "route_before": "human_review",
+      "reasons_before": [
+        "sepsis_high_risk",
+        "qsofa_at_least_2"
+      ],
+      "verification_ok": true,
+      "tool_ok": true,
+      "probability": 0.37224042415618896,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "ts_utc": "2026-11-15T23:50:10.658399+00:00"
+    },
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_S_MISSING_LACTATE",
+      "track": "sepsis_sage",
+      "source": "teaching_sample",
+      "clinician_action": "modify",
+      "notes": "Hold for lactate redraw before any pathway language.",
+      "route_before": "human_review",
+      "reasons_before": [
+        "verification_failed",
+        "sepsis_high_risk",
+        "qsofa_at_least_2"
+      ],
+      "verification_ok": false,
+      "tool_ok": true,
+      "probability": 0.6078553795814514,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "diff": {
+        "request_additional_labs_note": "Redraw lactate; do not treat imputed score as complete."
+      },
+      "source_vitals_immutable": {
+        "heart_rate": 102,
+        "resp_rate": 24,
+        "sbp": 96,
+        "map": 70,
+        "temperature": 37.8,
+        "wbc": 13.1,
+        "lactate": null,
+        "creatinine": 1.1,
+        "platelets": 180
+      },
+      "ts_utc": "2026-11-15T23:50:10.716023+00:00"
+    },
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_S_STALE_VITALS",
+      "track": "sepsis_sage",
+      "source": "teaching_sample",
+      "clinician_action": "deny",
+      "notes": "Vitals older than 4 hours; support output not trusted for this pass.",
+      "route_before": "human_review",
+      "reasons_before": [
+        "verification_failed"
+      ],
+      "verification_ok": false,
+      "tool_ok": true,
+      "probability": 0.12311802059412003,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "ts_utc": "2026-11-15T23:50:10.775286+00:00"
+    },
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_C_COMPLETE",
+      "track": "cardioguard",
+      "source": "teaching_sample",
+      "clinician_action": "modify",
+      "notes": "PCE high and model below 0.50; discuss statin shared decision, no order.",
+      "route_before": "human_review",
+      "reasons_before": [
+        "pce_high_risk",
+        "comparator_disagreement"
+      ],
+      "verification_ok": true,
+      "tool_ok": true,
+      "probability": 0.4227839019878424,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "diff": {
+        "risk_band_note": "PCE-led intermediate/high discussion",
+        "discussion_points": "Compare PCE 0.329 with model."
+      },
+      "source_vitals_immutable": {
+        "sbp": 148,
+        "total_chol": 230,
+        "hdl": 42
+      },
+      "ts_utc": "2026-11-15T23:50:11.024055+00:00"
+    },
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_C_STALE_VISIT",
+      "track": "cardioguard",
+      "source": "teaching_sample",
+      "clinician_action": "deny",
+      "notes": "Visit older than 365 days; refresh lipids and BP before using the score.",
+      "route_before": "human_review",
+      "reasons_before": [
+        "verification_failed",
+        "pce_high_risk",
+        "comparator_disagreement"
+      ],
+      "verification_ok": false,
+      "tool_ok": true,
+      "probability": 0.30603086816348934,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "ts_utc": "2026-11-15T23:50:11.277145+00:00"
+    },
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_S_QUIET",
+      "track": "sepsis_sage",
+      "source": "teaching_sample",
+      "clinician_action": "approve",
+      "notes": "Observe route accepted; no escalation.",
+      "route_before": "observe",
+      "reasons_before": [],
+      "verification_ok": true,
+      "tool_ok": true,
+      "probability": 0.0162041112780571,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "ts_utc": "2026-11-15T23:50:11.330340+00:00"
+    },
+    {
+      "event": "clinician_override",
+      "patient_id": "TEACH_S_MISSING_MODEL",
+      "track": "sepsis_sage",
+      "source": "teaching_sample",
+      "clinician_action": "deny",
+      "notes": "Missing joblib; no invented percent; deny support output.",
+      "route_before": "human_review",
+      "reasons_before": [
+        "tool_failed",
+        "qsofa_at_least_2"
+      ],
+      "verification_ok": true,
+      "tool_ok": false,
+      "probability": null,
+      "auto_acted": false,
+      "ehr_write": false,
+      "order_placed": false,
+      "ts_utc": "2026-11-15T23:50:11.333339+00:00"
+    }
+  ]
+}

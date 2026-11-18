@@ -1,5 +1,30 @@
 # Start here — how to use this starter repository
 
+
+## Week 9 - Current Working Implementation
+
+This repository contains the integrated work from Weeks 6-9.
+
+Follow these resources for the Week 9 working session:
+
+1. `docs/Week9_Workplan_Group1.md` - Week 9 checklist.
+2. `docs/weeks/Week_9_Working_Session.md` - Working session instructions.
+3. `docs/postgres/MIMIC_IV_Postgres.md` - Local PostgreSQL setup for MIMIC-IV 3.1.
+4. `notebooks/week9_four_agents.ipynb` - Week 9 agent workflow.
+
+Use the main repository's `.venv` environment in VS Code.
+
+The Week 9 pipeline executes Data Verification, Preprocessing,
+Risk Scoring, Escalation, and Explanation/Audit.
+
+The eight-role architecture is defined in
+`src/agents/architecture.py`. Diagnosis, Treatment, and
+Validation/QC remain planned stages and are not part of the
+working Week 9 pipeline.
+
+The Week 7 and Week 8 notebooks remain available for their
+respective working sessions.
+
 You received three helper files last week. They describe a **finished** teaching prototype: folder names, agent order, datasets, training, tests, and evaluation. **Those files are still the specification.** This repository is the place you *build from*, not a copy of a completed implementation.
 
 | File you already have | How to use it now |

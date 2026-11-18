@@ -44,6 +44,7 @@ def load_config(path: str | Path | None = None) -> Dict[str, Any]:
     if load_dotenv and env_file.is_file():
         load_dotenv(env_file)
 
+    # LLM keys are Week 7+. Week 6 does not call a model; overrides are harmless.
     llm = cfg.setdefault("llm", {})
     if os.getenv("LLM_PROVIDER"):
         llm["provider"] = os.getenv("LLM_PROVIDER")
@@ -67,6 +68,7 @@ def ensure_dirs(cfg: Dict[str, Any]) -> None:
         "raw_dir",
         "processed_dir",
         "mimic_dir",
+        "mimic_demo_dir",
         "models_dir",
         "logs_dir",
     ):
@@ -76,7 +78,11 @@ def ensure_dirs(cfg: Dict[str, Any]) -> None:
 
 
 def resolve_path(cfg: Dict[str, Any], key: str) -> Path:
-    """Resolve a paths.<key> value against the project root."""
+    """Resolve a paths.<key> value against the project root.
+
+    Why not Path.cwd()? Running from notebooks/ would write SQLite next to
+    the .ipynb instead of artifacts/. Always join to project_root().
+    """
     rel = cfg.get("paths", {}).get(key, key)
     p = Path(rel)
     return p if p.is_absolute() else project_root() / p

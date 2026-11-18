@@ -1,21 +1,26 @@
-"""Orchestrator: sequential first, then LangGraph, optional Crew wrapper.
+"""Week 9 runs the syllabus path through explanation and audit.
 
-NODE_ORDER is load-bearing. Verification MUST precede preprocessing.
-
-Challenge
----------
-1. Export NODE_ORDER as a list of strings matching src/agents/*.py roles.
-2. run_sequential merges each agent's run() dict into state.
-3. compile_langgraph is optional; on import/invoke error, fall back to sequential.
+Order: verify, preprocess, score, escalate, explain. Diagnosis, treatment,
+and QC stay later. auto_acted is false on every row.
 """
 
 from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-NODE_ORDER: List[str] = [
-    # TODO: fill in the eight node names in the required order
+from src.agents.architecture import NODE_ORDER
+from src.agents.data_verification import DataVerificationAgent
+from src.agents.escalation import EscalationAgent
+from src.agents.explanation_audit import ExplanationAuditAgent
+from src.agents.preprocessing import PreprocessingAgent
+from src.agents.risk_scoring import RiskScoringAgent
+
+WEEK8_NODES: List[str] = [
+    "data_verification",
+    "preprocessing",
+    "risk_scoring",
 ]
+WEEK9_NODES: List[str] = WEEK8_NODES + ["escalation", "explanation_audit"]
 
 
 class AgentPipeline:
@@ -23,8 +28,34 @@ class AgentPipeline:
         self.cfg = cfg
         self.bundles = bundles or {}
 
-    def run(self, patient: Dict[str, Any], orchestrator: Optional[str] = None) -> Dict[str, Any]:
-        raise NotImplementedError("Wire sequential (required) then LangGraph (optional)")
+    def run(
+        self,
+        patient: Dict[str, Any],
+        orchestrator: Optional[str] = None,
+        fast_audit: bool = False,
+    ) -> Dict[str, Any]:
+        del orchestrator  # Week 10 cohort rates stay sequential. LangGraph is not required.
+        state: Dict[str, Any] = {
+            "patient": dict(patient),
+            "track": patient.get("track") or "sepsis_sage",
+            "_fast_audit": bool(fast_audit),
+        }
+        agents = {
+            "data_verification": DataVerificationAgent(self.cfg),
+            "preprocessing": PreprocessingAgent(self.cfg),
+            "risk_scoring": RiskScoringAgent(self.cfg),
+            "escalation": EscalationAgent(self.cfg),
+            "explanation_audit": ExplanationAuditAgent(self.cfg),
+        }
+        for name in WEEK9_NODES:
+            state.update(agents[name].run(state))
+        state["auto_acted"] = False
+        state["week9_nodes"] = list(WEEK9_NODES)
+        return state
 
     def run_sequential(self, state: Dict[str, Any]) -> Dict[str, Any]:
-        raise NotImplementedError("for name in NODE_ORDER: merge(agent.run(state))")
+        order = " → ".join(NODE_ORDER)
+        raise NotImplementedError(
+            "Week 9 runs verification, preprocessing, risk scoring, escalation, "
+            f"and explanation. diagnosis, treatment, and validation_qc remain in {order}."
+        )

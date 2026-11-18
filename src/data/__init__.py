@@ -1,1 +1,1 @@
-"""Data package — you add full MIMIC-IV, UCI, synthetic; nothing is shipped."""
+"""Data package — Week 6: MIMIC-IV demo + synthetic + SQLite. Full MIMIC later."""
