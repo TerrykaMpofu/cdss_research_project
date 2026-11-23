@@ -1,7 +1,8 @@
-"""Week 9 runs the syllabus path through explanation and audit.
+"""Week 9–12 syllabus path through explanation and audit.
 
-Order: verify, preprocess, score, escalate, explain. Diagnosis, treatment,
-and QC stay later. auto_acted is false on every row.
+Official order: verify → preprocess → score → escalate → explain.
+Week 12 also exposes the swapped order: impute first, then verify.
+Diagnosis, treatment, and QC stay later. auto_acted is false on every row.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from src.agents.escalation import EscalationAgent
 from src.agents.explanation_audit import ExplanationAuditAgent
 from src.agents.preprocessing import PreprocessingAgent
 from src.agents.risk_scoring import RiskScoringAgent
+from src.data.preprocess import impute_for_scoring
 
 WEEK8_NODES: List[str] = [
     "data_verification",
@@ -21,6 +23,9 @@ WEEK8_NODES: List[str] = [
     "risk_scoring",
 ]
 WEEK9_NODES: List[str] = WEEK8_NODES + ["escalation", "explanation_audit"]
+
+ORDER_OFFICIAL = "official"
+ORDER_SWAPPED = "swapped"
 
 
 class AgentPipeline:
@@ -33,12 +38,27 @@ class AgentPipeline:
         patient: Dict[str, Any],
         orchestrator: Optional[str] = None,
         fast_audit: bool = False,
+        order: str = ORDER_OFFICIAL,
     ) -> Dict[str, Any]:
-        del orchestrator  # Week 10 cohort rates stay sequential. LangGraph is not required.
+        del orchestrator  # Cohort rates stay sequential. LangGraph is not required.
+        order = (order or ORDER_OFFICIAL).strip().lower()
+        if order not in (ORDER_OFFICIAL, ORDER_SWAPPED):
+            raise ValueError(f"order must be {ORDER_OFFICIAL!r} or {ORDER_SWAPPED!r}")
+
+        raw = dict(patient)
+        if order == ORDER_SWAPPED:
+            # Fill missing numeric fields before verification sees the row.
+            # That is the H1 anti-pattern: imputation hides the trust gap.
+            working = impute_for_scoring(raw, self.cfg, already_verified=False)
+        else:
+            working = raw
+
         state: Dict[str, Any] = {
-            "patient": dict(patient),
+            "patient": working,
+            "patient_raw": raw,
             "track": patient.get("track") or "sepsis_sage",
             "_fast_audit": bool(fast_audit),
+            "_order": order,
         }
         agents = {
             "data_verification": DataVerificationAgent(self.cfg),
@@ -51,11 +71,12 @@ class AgentPipeline:
             state.update(agents[name].run(state))
         state["auto_acted"] = False
         state["week9_nodes"] = list(WEEK9_NODES)
+        state["order"] = order
         return state
 
     def run_sequential(self, state: Dict[str, Any]) -> Dict[str, Any]:
         order = " → ".join(NODE_ORDER)
         raise NotImplementedError(
-            "Week 9 runs verification, preprocessing, risk scoring, escalation, "
+            "Week 9–12 run verification, preprocessing, risk scoring, escalation, "
             f"and explanation. diagnosis, treatment, and validation_qc remain in {order}."
         )

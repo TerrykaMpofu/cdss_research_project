@@ -318,3 +318,74 @@ No automatic clinical actions were performed.
 ### Remaining Scope
 
 Week 9 implementation and execution requirements are complete. Diagnosis, Treatment, Validation/QC, clinical effectiveness evaluation, and the dashboard remain outside the Week 9 scope.
+
+
+---
+
+## Week 12 - Ablation and Stress Testing (November 22, 2026)
+
+### Environment and Execution
+
+Week 12 was executed on the Windows 11 VM using VS Code and the existing Python 3.9.13 virtual environment (`.venv`). The implementation was integrated into the original `cdss_research_project` repository on the `suha-cdss-work` branch.
+
+The experiment used the existing locked Week 6 models without retraining. Evaluation was performed using synthetic hold-out data and teaching vignettes.
+
+### Automated Tests
+
+Executed:
+
+- `python -m pytest tests/test_week12_ablation.py -q` ..... 5 passed.
+- `python -m pytest tests/test_week10_evaluation.py -q` ..... 3 passed.
+
+All eight tests passed.
+
+### H1 Ablation Results
+
+Executed:
+
+`python scripts/week12_ablation.py`
+
+The experiment compared the official verification-before-imputation pipeline with the swapped imputation-before-verification pipeline.
+
+| Track | N | Official verification failures | Swapped verification failures | Official human review | Swapped human review |
+|---|---:|---:|---:|---:|---:|
+| Sepsis-SAGE | 60 | 3 (5.0%) | 0 (0.0%) | 34 (56.7%) | 33 (55.0%) |
+| CardioGuard | 60 | 5 (8.3%) | 5 (8.3%) | 33 (55.0%) | 33 (55.0%) |
+
+In the `TEACH_S_MISSING_LACTATE` case, verification failed under the official order but passed under the swapped order because the missing measurement was imputed before verification. The escalation route remained `human_review` in both cases.
+
+The results demonstrate that changing the execution order can conceal missing-data problems, even when other escalation criteria still trigger human review.
+
+### Execution Time and Safety
+
+The median time-to-recommendation was approximately 0.0657 seconds (65.7 ms), based on 126 timed runs.
+
+Safety checks confirmed:
+
+- `auto_acted=False`
+- No EHR write-back
+- No medication orders
+
+The results demonstrate prototype workflow behavior, not clinical effectiveness or deployment performance.
+
+### Generated Results and Figures
+
+Results:
+
+- `docs/results/week12_ablation.json`
+- `docs/results/week12_ablation.md`
+
+Figures:
+
+- `docs/figures/26_week11_to_week12_architecture.png`
+- `docs/figures/27_week12_order_ablation.png`
+- `docs/figures/28_week12_stress_verification.png`
+- `docs/figures/29_week12_agentic_vs_model.png`
+- `docs/figures/30_week12_to_week13.png`
+- `docs/figures/31_week11_12_13_architecture_strip.png`
+
+The Week 12 notebook (`notebooks/week12_ablation.ipynb`) was executed using the existing virtual environment and displayed the generated evaluation results and figures.
+
+### Remaining Scope
+
+The Treatment Agent and Validation/QC Agent remain unimplemented. Therefore, an actual `qc_fail_rate` has not been measured. The Week 12 experiment does not establish clinical validity or improved predictive performance.

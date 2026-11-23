@@ -137,6 +137,22 @@ The `qc_fail_rate` was hard-coded to 0.0 as a placeholder because the Validation
 Therefore, these findings support the agents' verification, escalation, and auditing capabilities, not improved predictive AUROC or clinical effectiveness.
 
 
+### Week 12 - H1 Ablation and Stress Testing
+
+Week 12 evaluated whether changing the agent execution order affects data verification and escalation. We compared the official verify-before-impute pipeline with a swapped impute-before-verify pipeline using 60 synthetic hold-out records per track.
+
+| Metric | Sepsis-SAGE (acute) | CardioGuard (chronic) |
+|---|---|---|
+| Verification failures (official) | 5.0% (3/60) | 8.3% (5/60) |
+| Verification failures (swapped) | 0.0% (0/60) | 8.3% (5/60) |
+| Human review (official) | 56.7% (34/60) | 55.0% (33/60) |
+| Human review (swapped) | 55.0% (33/60) | 55.0% (33/60) |
+
+For Sepsis-SAGE, three verification failures were no longer detected when imputation occurred before verification. In the missing-lactate teaching case, `verification.ok` changed from `False` to `True`, although the case remained in `human_review` under both orders. CardioGuard's verification failures remained unchanged because imputation did not modify visit-freshness information.
+
+These results support H1 by showing that premature imputation can hide missing clinical measurements. The median pipeline execution time was 65.7 ms across 126 timed runs. These findings demonstrate workflow behavior using synthetic data, not improved clinical outcomes.
+
+
 ## 7. Discussion
 
 - What agents added that a baseline script did not (H2)

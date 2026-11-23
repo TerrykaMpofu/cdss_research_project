@@ -1,6 +1,9 @@
-"""Week 10: the agent probability matches the locked model, and the route does not."""
+"""Week 10: the agent probability matches the locked model, and the route does not.
 
-from src.eval.evaluate import cohort, missing_lactate_by_hospital
+In the Week 12 kit, the order ablation is implemented (no longer raises).
+"""
+
+from src.eval.evaluate import ablation_summary, cohort, missing_lactate_by_hospital
 from src.utils.config import load_config
 
 
@@ -22,9 +25,10 @@ def test_agent_probability_matches_the_locked_model_on_one_holdout_row():
     assert abs(state["risk"]["probability"] - float(direct[0])) < 1e-8
 
 
-def test_order_ablation_stays_week_12():
-    import pytest
-    from src.eval.evaluate import ablation_summary
-
-    with pytest.raises(NotImplementedError):
-        ablation_summary(load_config())
+def test_order_ablation_is_implemented_in_week_12():
+    report = ablation_summary(load_config(), holdout_limit=4)
+    assert "stress_vignettes" in report
+    assert any(
+        row["patient_id"] == "TEACH_S_MISSING_LACTATE" and row["swap_hides_verification_gap"]
+        for row in report["stress_vignettes"]
+    )

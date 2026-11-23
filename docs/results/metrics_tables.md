@@ -151,17 +151,55 @@ not clinical effectiveness or diagnostic accuracy.
 
 See `docs/figures/23_week11_override_counts.png`.
 
-## H1 ablation-week12 (incomplete vignette)
+## H1 ablation-week12 (Suha's results)
 
-| Order | verification.ok | route |
+## Week 12 — H1 Ablation and Stress Testing
+
+Week 12 compared the official verification-before-imputation pipeline with a swapped imputation-before-verification pipeline. The evaluation used 60 synthetic hold-out records per track and separate teaching vignettes. Results were generated using `python scripts/week12_ablation.py` and saved in `docs/results/week12_ablation.json`.
+
+### H1: Verification order
+
+| Track | N | Official verification failures | Swapped verification failures | Official human review | Swapped human review |
+|---|---:|---:|---:|---:|---:|
+| Sepsis-SAGE | 60 | 3 (5.0%) | 0 (0.0%) | 34 (56.7%) | 33 (55.0%) |
+| CardioGuard | 60 | 5 (8.3%) | 5 (8.3%) | 33 (55.0%) | 33 (55.0%) |
+
+For Sepsis-SAGE, imputation before verification concealed three missing-data failures. Human review decreased by one case. The lower verification-failure rate does not indicate improved data quality; it reflects information lost before verification.
+
+For CardioGuard, verification failures remained unchanged. The swapped imputation did not change the recorded age of the last clinical visit, so visit-freshness failures remained detectable.
+
+### Missing-lactate stress test
+
+| Execution order | verification.ok | Missing lactate detected |
 |---|---|---|
-| Official (verify → impute) | | |
-| Swapped (impute → verify) | | |
+| Official (verify before impute) | False | Yes |
+| Swapped (impute before verify) | True | No |
 
 
-## Measure frequency and cost (syllabus)
+Although the missing-lactate vignette changed from `verification.ok=False` to `verification.ok=True` under the swapped order, the escalation route remained `human_review` in both executions. This indicates that other escalation criteria continued to trigger human review despite the missing-data verification failure being concealed. Therefore, the vignette demonstrates a loss of verification accuracy, but not a change in the final escalation route.
 
-| Track | Measure | Assessment frequency (cite) | Cost / burden (cite) |
+### Time-to-recommendation and safety
+
+| Measure | Result |
+|---|---|
+| Median execution time | 0.0657 seconds (65.7 ms) |
+| Number of timed runs | 126 |
+| Automatic clinical actions | None |
+| EHR write-back | None |
+| Medication orders | None |
+
+The timing represents local pipeline execution under the experimental configuration, not clinical deployment performance. The experiments used synthetic hold-out data and teaching cases and do not establish improved clinical outcomes.
+
+See `docs/figures/27_week12_order_ablation.png` and `docs/figures/28_week12_stress_verification.png`.
+
+
+
+## Measure Frequency and Cost (Syllabus)
+
+| Track | Measure | Assessment frequency | Cost / burden |
 |---|---|---|---|
-| Sepsis-SAGE | | | |
-| CardioGuard | | | |
+| Sepsis-SAGE | Vital signs, lactate, other laboratory results, and qSOFA | Frequent monitoring during suspected sepsis or clinical deterioration. Serial lactate measurements may be needed depending on the patient's condition (SSC, 2026). | Repeated laboratory tests, bedside monitoring, nursing workload, and potential delays while obtaining results. |
+| CardioGuard | Blood pressure, lipid profile, cardiovascular risk factors, and PCE | Periodic assessment during preventive care and follow-up visits. Risk should be reassessed when relevant clinical information changes (ACC/AHA, 2019). | Blood tests, outpatient visits, patient time, and follow-up workload. Generally less time-sensitive than acute sepsis monitoring. |
+
+The two tracks have different monitoring requirements because Sepsis-SAGE supports acute clinical decisions, while CardioGuard evaluates longer-term cardiovascular risk. In our implementation, Sepsis-SAGE requires vital signs within 4 hours and labs within 24 hours, whereas CardioGuard uses a 365-day visit-freshness window. These are project-defined verification thresholds, not universal clinical measurement schedules.
+

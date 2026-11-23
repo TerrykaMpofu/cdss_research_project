@@ -1,0 +1,400 @@
+{
+  "stress_vignettes": [
+    {
+      "patient_id": "TEACH_S_COMPLETE",
+      "track": "sepsis_sage",
+      "official": {
+        "order": "official",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": 0.37224042415618896,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "sepsis_high_risk",
+          "qsofa_at_least_2"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.15274589999999977
+      },
+      "swapped": {
+        "order": "swapped",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": 0.37224042415618896,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "sepsis_high_risk",
+          "qsofa_at_least_2"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.011379699999999993
+      },
+      "model_alone": {
+        "probability": 0.37224042415618896,
+        "tool_ok": true,
+        "route": null,
+        "verification_ok": null,
+        "auto_acted": false,
+        "error": null,
+        "note": "Model alone has no route and no verification flag."
+      },
+      "seconds": 0.15274589999999977,
+      "swap_hides_verification_gap": false,
+      "route_changed_under_swap": false
+    },
+    {
+      "patient_id": "TEACH_S_MISSING_LACTATE",
+      "track": "sepsis_sage",
+      "official": {
+        "order": "official",
+        "verification_ok": false,
+        "missing": [
+          "lactate"
+        ],
+        "stale": [],
+        "probability": 0.6078553795814514,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "verification_failed",
+          "sepsis_high_risk",
+          "qsofa_at_least_2"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.015307700000000146
+      },
+      "swapped": {
+        "order": "swapped",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": 0.5977972745895386,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "sepsis_high_risk",
+          "qsofa_at_least_2"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.01020299999999974
+      },
+      "model_alone": {
+        "probability": 0.6078553795814514,
+        "tool_ok": true,
+        "route": null,
+        "verification_ok": null,
+        "auto_acted": false,
+        "error": null,
+        "note": "Model alone has no route and no verification flag."
+      },
+      "seconds": 0.015307700000000146,
+      "swap_hides_verification_gap": true,
+      "route_changed_under_swap": false
+    },
+    {
+      "patient_id": "TEACH_S_STALE_VITALS",
+      "track": "sepsis_sage",
+      "official": {
+        "order": "official",
+        "verification_ok": false,
+        "missing": [],
+        "stale": [
+          "vitals"
+        ],
+        "probability": 0.12311802059412003,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "verification_failed"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.010200299999999718
+      },
+      "swapped": {
+        "order": "swapped",
+        "verification_ok": false,
+        "missing": [],
+        "stale": [
+          "vitals"
+        ],
+        "probability": 0.12311802059412003,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "verification_failed"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.009405400000000341
+      },
+      "model_alone": {
+        "probability": 0.12311802059412003,
+        "tool_ok": true,
+        "route": null,
+        "verification_ok": null,
+        "auto_acted": false,
+        "error": null,
+        "note": "Model alone has no route and no verification flag."
+      },
+      "seconds": 0.010200299999999718,
+      "swap_hides_verification_gap": false,
+      "route_changed_under_swap": false
+    },
+    {
+      "patient_id": "TEACH_C_COMPLETE",
+      "track": "cardioguard",
+      "official": {
+        "order": "official",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": 0.4227839019878424,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "pce_high_risk",
+          "comparator_disagreement"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.17003700000000022
+      },
+      "swapped": {
+        "order": "swapped",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": 0.4227839019878424,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "pce_high_risk",
+          "comparator_disagreement"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.12227880000000013
+      },
+      "model_alone": {
+        "probability": 0.4227839019878424,
+        "tool_ok": true,
+        "route": null,
+        "verification_ok": null,
+        "auto_acted": false,
+        "error": null,
+        "note": "Model alone has no route and no verification flag."
+      },
+      "seconds": 0.17003700000000022,
+      "swap_hides_verification_gap": false,
+      "route_changed_under_swap": false
+    },
+    {
+      "patient_id": "TEACH_C_STALE_VISIT",
+      "track": "cardioguard",
+      "official": {
+        "order": "official",
+        "verification_ok": false,
+        "missing": [],
+        "stale": [
+          "visit"
+        ],
+        "probability": 0.30603086816348934,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "verification_failed",
+          "pce_high_risk",
+          "comparator_disagreement"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.12215889999999963
+      },
+      "swapped": {
+        "order": "swapped",
+        "verification_ok": false,
+        "missing": [],
+        "stale": [
+          "visit"
+        ],
+        "probability": 0.30603086816348934,
+        "tool_ok": true,
+        "route": "human_review",
+        "reasons": [
+          "verification_failed",
+          "pce_high_risk",
+          "comparator_disagreement"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.12669120000000023
+      },
+      "model_alone": {
+        "probability": 0.30603086816348934,
+        "tool_ok": true,
+        "route": null,
+        "verification_ok": null,
+        "auto_acted": false,
+        "error": null,
+        "note": "Model alone has no route and no verification flag."
+      },
+      "seconds": 0.12215889999999963,
+      "swap_hides_verification_gap": false,
+      "route_changed_under_swap": false
+    },
+    {
+      "patient_id": "TEACH_S_MISSING_MODEL",
+      "track": "sepsis_sage",
+      "official": {
+        "order": "official",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": null,
+        "tool_ok": false,
+        "route": "human_review",
+        "reasons": [
+          "tool_failed",
+          "qsofa_at_least_2"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.001976099999999814
+      },
+      "swapped": {
+        "order": "swapped",
+        "verification_ok": true,
+        "missing": [],
+        "stale": [],
+        "probability": null,
+        "tool_ok": false,
+        "route": "human_review",
+        "reasons": [
+          "tool_failed",
+          "qsofa_at_least_2"
+        ],
+        "auto_acted": false,
+        "audit_written": true,
+        "seconds": 0.0013719000000000925
+      },
+      "model_alone": {
+        "probability": null,
+        "tool_ok": false,
+        "route": null,
+        "verification_ok": null,
+        "auto_acted": false,
+        "note": "model tool missing"
+      },
+      "seconds": 0.001976099999999814,
+      "swap_hides_verification_gap": false,
+      "route_changed_under_swap": false
+    }
+  ],
+  "holdout_order_rates": {
+    "sepsis_sage": {
+      "n": 60,
+      "official_verification_fail_rate": 0.05,
+      "swapped_verification_fail_rate": 0.0,
+      "official_human_review_rate": 0.5666666666666667,
+      "swapped_human_review_rate": 0.55,
+      "verification_fail_rate_drop": 0.05
+    },
+    "cardioguard": {
+      "n": 60,
+      "official_verification_fail_rate": 0.08333333333333333,
+      "swapped_verification_fail_rate": 0.08333333333333333,
+      "official_human_review_rate": 0.55,
+      "swapped_human_review_rate": 0.55,
+      "verification_fail_rate_drop": 0.0
+    }
+  },
+  "time_to_recommendation_seconds": {
+    "median": 0.06565090000000007,
+    "n": 126,
+    "note": "Median wall time from row in to audit-capable state out (fast_audit)."
+  },
+  "agentic_vs_model": [
+    {
+      "patient_id": "TEACH_S_COMPLETE",
+      "track": "sepsis_sage",
+      "model_alone_probability": 0.37224042415618896,
+      "model_alone_has_route": false,
+      "agent_probability": 0.37224042415618896,
+      "agent_route": "human_review",
+      "agent_verification_ok": true,
+      "agent_adds_route": true,
+      "auto_acted": false
+    },
+    {
+      "patient_id": "TEACH_S_MISSING_LACTATE",
+      "track": "sepsis_sage",
+      "model_alone_probability": 0.6078553795814514,
+      "model_alone_has_route": false,
+      "agent_probability": 0.6078553795814514,
+      "agent_route": "human_review",
+      "agent_verification_ok": false,
+      "agent_adds_route": true,
+      "auto_acted": false
+    },
+    {
+      "patient_id": "TEACH_S_STALE_VITALS",
+      "track": "sepsis_sage",
+      "model_alone_probability": 0.12311802059412003,
+      "model_alone_has_route": false,
+      "agent_probability": 0.12311802059412003,
+      "agent_route": "human_review",
+      "agent_verification_ok": false,
+      "agent_adds_route": true,
+      "auto_acted": false
+    },
+    {
+      "patient_id": "TEACH_C_COMPLETE",
+      "track": "cardioguard",
+      "model_alone_probability": 0.4227839019878424,
+      "model_alone_has_route": false,
+      "agent_probability": 0.4227839019878424,
+      "agent_route": "human_review",
+      "agent_verification_ok": true,
+      "agent_adds_route": true,
+      "auto_acted": false
+    },
+    {
+      "patient_id": "TEACH_C_STALE_VISIT",
+      "track": "cardioguard",
+      "model_alone_probability": 0.30603086816348934,
+      "model_alone_has_route": false,
+      "agent_probability": 0.30603086816348934,
+      "agent_route": "human_review",
+      "agent_verification_ok": false,
+      "agent_adds_route": true,
+      "auto_acted": false
+    },
+    {
+      "patient_id": "TEACH_S_MISSING_MODEL",
+      "track": "sepsis_sage",
+      "model_alone_probability": null,
+      "model_alone_has_route": false,
+      "agent_probability": null,
+      "agent_route": "human_review",
+      "agent_verification_ok": true,
+      "agent_adds_route": true,
+      "auto_acted": false
+    }
+  ],
+  "safety": {
+    "auto_acted_always_false": true,
+    "ehr_write": false,
+    "order_placed": false
+  },
+  "limitations": "Teaching prototype. Not a device submission. No BAA. No EHR write-back. Synthetic hold-out and teaching vignettes are not multi-site prospective validation (Chereche\u0219 2026; FDA AI/SaMD lifecycle draft).",
+  "note": "Official order verifies the raw row. Swapped order imputes numeric fields first. Missing lactate is the H1 vignette where the swap hides the gap. Stale visit/vitals ages are not filled by the swap defaults, so freshness failures still fire."
+}
