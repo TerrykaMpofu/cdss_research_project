@@ -4,5 +4,9 @@
   "tool_call_correctness": 1.0,
   "escalation_policy_agreement": 1.0,
   "hallucination_rate": 0.0,
+<<<<<<< HEAD
+  "note": "Escalation agreement is the route matching the YAML policy on this log. It is not a chart review and it is not an AUROC."
+=======
   "note": "Policy agreement checks whether routes match the recorded reasons. It is not clinical validation or an AUROC measurement."
+>>>>>>> origin/main
 }

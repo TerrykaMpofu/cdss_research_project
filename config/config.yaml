@@ -84,7 +84,11 @@ paths:
   data_dir: datasets
   raw_dir: datasets/raw
   processed_dir: datasets/processed
+<<<<<<< HEAD
+  mimic_dir: datasets/mimic-iv           # do not unpack full MIMIC here; it lives in Postgres
+=======
   mimic_dir: datasets/mimic-iv           # Week 8: local MIMIC-IV 3.1 (gitignored)
+>>>>>>> origin/main
   mimic_demo_dir: datasets/mimic-iv-demo # unused in Week 7 (full MIMIC only)
   sqlite_db: artifacts/cdss_week6.sqlite # Week 6 file only. Week 7 does not use it.
   # Week 7 database is Postgres. Password is MIMIC_DB_PASSWORD in .env.
@@ -273,4 +277,8 @@ postgres:
   hosp_schema: mimiciv_hosp
   icu_schema: mimiciv_icu
   derived_schema: mimiciv_derived   # optional; concepts such as sepsis3 / sofa
+<<<<<<< HEAD
   cdss_schema: cdss                 # UCI moments + synthetic CardioGuard, same database
+=======
+  cdss_schema: cdss                 # UCI moments + synthetic CardioGuard, same database
+>>>>>>> origin/main

@@ -1,0 +1,347 @@
+{
+  "layer_a": {
+    "sepsis_sage": {
+      "published_week6_auroc": 0.606,
+      "direct_auroc": 0.6058608058608059,
+      "agent_auroc": 0.6058608058608059,
+      "auroc_gap": 0.0,
+      "n_holdout": 113,
+      "n_events": 35,
+      "max_probability_gap": 0.0
+    },
+    "cardioguard": {
+      "published_week6_auroc": 0.538,
+      "direct_auroc": 0.6877340823970037,
+      "agent_auroc": 0.6877340823970037,
+      "auroc_gap": 0.0,
+      "n_holdout": 113,
+      "n_events": 24,
+      "max_probability_gap": 0.0
+    }
+  },
+  "layer_b": {
+    "sepsis_sage": {
+      "n": 113,
+      "human_review_rate": 0.584070796460177,
+      "verification_fail_rate": 0.05309734513274336,
+      "qc_fail_rate": 0.0,
+      "pipeline_error_rate": 0.0,
+      "audit_complete_rate": 1.0,
+      "observe_rate": 0.415929203539823,
+      "top_reason_codes": [
+        [
+          "sepsis_high_risk",
+          31
+        ],
+        [
+          "sepsis_ambiguous",
+          30
+        ],
+        [
+          "qsofa_at_least_2",
+          8
+        ],
+        [
+          "verification_failed",
+          6
+        ]
+      ],
+      "qc_note": "validation_qc is not called. The zero is that fact, not a passed QC review.",
+      "n_for_rate": 113,
+      "direct_auroc": 0.6058608058608059,
+      "agent_auroc": 0.6058608058608059,
+      "auroc_gap": 0.0
+    },
+    "cardioguard": {
+      "n": 113,
+      "human_review_rate": 0.5486725663716814,
+      "verification_fail_rate": 0.08849557522123894,
+      "qc_fail_rate": 0.0,
+      "pipeline_error_rate": 0.0,
+      "audit_complete_rate": 1.0,
+      "observe_rate": 0.2920353982300885,
+      "top_reason_codes": [
+        [
+          "pce_high_risk",
+          57
+        ],
+        [
+          "comparator_disagreement",
+          57
+        ],
+        [
+          "pce_intermediate",
+          21
+        ],
+        [
+          "verification_failed",
+          10
+        ]
+      ],
+      "qc_note": "validation_qc is not called. The zero is that fact, not a passed QC review.",
+      "n_for_rate": 113,
+      "direct_auroc": 0.6877340823970037,
+      "agent_auroc": 0.6877340823970037,
+      "auroc_gap": 0.0
+    }
+  },
+  "comparison": {
+    "sepsis_sage": {
+      "published_week6_auroc": 0.606,
+      "direct_auroc": 0.6058608058608059,
+      "agent_auroc": 0.6058608058608059,
+      "auroc_gap": 0.0,
+      "n": 113,
+      "human_review_rate": 0.584070796460177,
+      "verification_fail_rate": 0.05309734513274336,
+      "audit_complete_rate": 1.0
+    },
+    "cardioguard": {
+      "published_week6_auroc": 0.538,
+      "direct_auroc": 0.6877340823970037,
+      "agent_auroc": 0.6877340823970037,
+      "auroc_gap": 0.0,
+      "n": 113,
+      "human_review_rate": 0.5486725663716814,
+      "verification_fail_rate": 0.08849557522123894,
+      "audit_complete_rate": 1.0
+    }
+  },
+  "subgroups": [
+    {
+      "track": "sepsis_sage",
+      "by": "hospital_id",
+      "slice": "Hospital_A",
+      "n": 35,
+      "n_events": 11,
+      "auroc": 0.7083333333333333,
+      "human_review_rate": 0.5142857142857142,
+      "verification_fail_rate": 0.0,
+      "mean_probability": 0.24802229670541628
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "hospital_id",
+      "slice": "Hospital_B",
+      "n": 42,
+      "n_events": 17,
+      "auroc": 0.6635294117647059,
+      "human_review_rate": 0.5714285714285714,
+      "verification_fail_rate": 0.11904761904761904,
+      "mean_probability": 0.25642776392799405
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "hospital_id",
+      "slice": "Hospital_C",
+      "n": 36,
+      "n_events": 7,
+      "auroc": 0.47290640394088673,
+      "human_review_rate": 0.6666666666666666,
+      "verification_fail_rate": 0.027777777777777776,
+      "mean_probability": 0.3021287877216107
+    },
+    {
+      "track": "cardioguard",
+      "by": "hospital_id",
+      "slice": "Hospital_A",
+      "n": 35,
+      "n_events": 9,
+      "auroc": 0.8247863247863249,
+      "human_review_rate": 0.5142857142857142,
+      "verification_fail_rate": 0.11428571428571428,
+      "mean_probability": 0.2438530520689971
+    },
+    {
+      "track": "cardioguard",
+      "by": "hospital_id",
+      "slice": "Hospital_B",
+      "n": 44,
+      "n_events": 8,
+      "auroc": 0.6493055555555556,
+      "human_review_rate": 0.5909090909090909,
+      "verification_fail_rate": 0.06818181818181818,
+      "mean_probability": 0.23269473389316203
+    },
+    {
+      "track": "cardioguard",
+      "by": "hospital_id",
+      "slice": "Hospital_C",
+      "n": 34,
+      "n_events": 7,
+      "auroc": 0.5555555555555556,
+      "human_review_rate": 0.5294117647058824,
+      "verification_fail_rate": 0.08823529411764706,
+      "mean_probability": 0.2318375237900306
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "age_band",
+      "slice": "50_to_64",
+      "n": 45,
+      "n_events": 13,
+      "auroc": 0.6274038461538461,
+      "human_review_rate": 0.6888888888888889,
+      "verification_fail_rate": 0.0,
+      "mean_probability": 0.36557742605606713
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "age_band",
+      "slice": "65_to_74",
+      "n": 32,
+      "n_events": 12,
+      "auroc": 0.6125,
+      "human_review_rate": 0.59375,
+      "verification_fail_rate": 0.09375,
+      "mean_probability": 0.24705652656848542
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "age_band",
+      "slice": "75_plus",
+      "n": 22,
+      "n_events": 8,
+      "auroc": 0.5357142857142857,
+      "human_review_rate": 0.5,
+      "verification_fail_rate": 0.09090909090909091,
+      "mean_probability": 0.18583802286196838
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "age_band",
+      "slice": "under_50",
+      "n": 14,
+      "n_events": 2,
+      "auroc": 0.75,
+      "human_review_rate": 0.35714285714285715,
+      "verification_fail_rate": 0.07142857142857142,
+      "mean_probability": 0.13443952156896039
+    },
+    {
+      "track": "cardioguard",
+      "by": "age_band",
+      "slice": "50_to_64",
+      "n": 76,
+      "n_events": 16,
+      "auroc": 0.696875,
+      "human_review_rate": 0.5394736842105263,
+      "verification_fail_rate": 0.05263157894736842,
+      "mean_probability": 0.2330125281477383
+    },
+    {
+      "track": "cardioguard",
+      "by": "age_band",
+      "slice": "65_to_74",
+      "n": 16,
+      "n_events": 5,
+      "auroc": 0.7454545454545455,
+      "human_review_rate": 0.875,
+      "verification_fail_rate": 0.25,
+      "mean_probability": 0.3145418552736733
+    },
+    {
+      "track": "cardioguard",
+      "by": "age_band",
+      "slice": "75_plus",
+      "n": 4,
+      "n_events": 1,
+      "auroc": 0.6666666666666667,
+      "human_review_rate": 1.0,
+      "verification_fail_rate": 0.0,
+      "mean_probability": 0.2987139840865252
+    },
+    {
+      "track": "cardioguard",
+      "by": "age_band",
+      "slice": "under_50",
+      "n": 17,
+      "n_events": 2,
+      "auroc": 0.09999999999999998,
+      "human_review_rate": 0.17647058823529413,
+      "verification_fail_rate": 0.11764705882352941,
+      "mean_probability": 0.15996606838953464
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "comorbidity_band",
+      "slice": "0",
+      "n": 20,
+      "n_events": 6,
+      "auroc": 0.6428571428571428,
+      "human_review_rate": 0.5,
+      "verification_fail_rate": 0.05,
+      "mean_probability": 0.25625723898410796
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "comorbidity_band",
+      "slice": "1",
+      "n": 24,
+      "n_events": 5,
+      "auroc": 0.8421052631578948,
+      "human_review_rate": 0.6666666666666666,
+      "verification_fail_rate": 0.0,
+      "mean_probability": 0.2674931169603951
+    },
+    {
+      "track": "sepsis_sage",
+      "by": "comorbidity_band",
+      "slice": "2_plus",
+      "n": 69,
+      "n_events": 24,
+      "auroc": 0.5712962962962963,
+      "human_review_rate": 0.5797101449275363,
+      "verification_fail_rate": 0.07246376811594203,
+      "mean_probability": 0.27220874262190814
+    },
+    {
+      "track": "cardioguard",
+      "by": "comorbidity_band",
+      "slice": "0",
+      "n": 39,
+      "n_events": 8,
+      "auroc": 0.689516129032258,
+      "human_review_rate": 0.38461538461538464,
+      "verification_fail_rate": 0.05128205128205128,
+      "mean_probability": 0.2051414700842951
+    },
+    {
+      "track": "cardioguard",
+      "by": "comorbidity_band",
+      "slice": "1",
+      "n": 53,
+      "n_events": 7,
+      "auroc": 0.6366459627329192,
+      "human_review_rate": 0.5471698113207547,
+      "verification_fail_rate": 0.1509433962264151,
+      "mean_probability": 0.23201201499674587
+    },
+    {
+      "track": "cardioguard",
+      "by": "comorbidity_band",
+      "slice": "2_plus",
+      "n": 21,
+      "n_events": 9,
+      "auroc": 0.6111111111111112,
+      "human_review_rate": 0.8571428571428571,
+      "verification_fail_rate": 0.0,
+      "mean_probability": 0.3027974664028586
+    }
+  ],
+  "lactate_missing_by_hospital": {
+    "Hospital_A": {
+      "n": 161,
+      "lactate_missing_rate": 0.031055900621118012
+    },
+    "Hospital_B": {
+      "n": 146,
+      "lactate_missing_rate": 0.11643835616438356
+    },
+    "Hospital_C": {
+      "n": 143,
+      "lactate_missing_rate": 0.07692307692307693
+    }
+  },
+  "note": "direct_auroc is the locked Week 6 joblib on this seed-42 hold-out. agent_auroc uses the probability the agent returned. published_week6_auroc is the original reference table, not this draw. The 14,122 MIMIC sepsis-ICD admissions are a billing count and are not the label here."
+}

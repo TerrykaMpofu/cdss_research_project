@@ -1,1 +1,1 @@
-"""Model package — implement learners and PCE; do not skip the comparator."""
+"""Model package — Week 6 Layer A (learners + qSOFA/PCE comparators)."""

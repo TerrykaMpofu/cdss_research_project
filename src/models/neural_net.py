@@ -21,4 +21,8 @@ def build_mlp(cfg: Dict[str, Any]):
         max_iter=int(nn.get("max_iter", 400)),
         learning_rate_init=float(nn.get("learning_rate", 0.001)),
         random_state=int(cfg.get("project", {}).get("random_seed", 42)),
+<<<<<<< HEAD
     )
+=======
+    )
+>>>>>>> origin/main

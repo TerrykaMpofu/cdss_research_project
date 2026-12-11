@@ -35,4 +35,8 @@ def provenance_report(row: Dict[str, Any]) -> Dict[str, Any]:
         "hospital_id": hospital_id,
         "id_present": bool(patient_id),
         "issues": issues,
+<<<<<<< HEAD
     }
+=======
+    }
+>>>>>>> origin/main

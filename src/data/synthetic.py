@@ -6,10 +6,13 @@ The MIMIC-IV *demo* is ~100 ICU patients — too small for a stable AUROC and
 it has no CardioGuard outpatient panel. This generator gives both tracks
 enough N to train, with intentional missingness (Hospital_B) so you can see
 why Week 8 verification must run on the *raw* row.
+<<<<<<< HEAD
+=======
 
 Hospitals A/B/C (missingness and acuity) come from config.yaml.
 
 Intentionally emit stale and incomplete rows so Escalation has work to do.
+>>>>>>> origin/main
 
 If sepsis AUROC hits 1.00, the label is too clean. The noise term in z is
 the overlap that keeps AUROC in the 0.5–0.8 teaching band.
@@ -24,6 +27,8 @@ import pandas as pd
 
 from src.data.preprocess import qsofa_points
 
+<<<<<<< HEAD
+=======
 def generate_synthetic_ehr(
     cfg: Dict[str, Any],
     uci_summaries: Optional[Dict[str, Any]] = None,
@@ -32,6 +37,7 @@ def generate_synthetic_ehr(
 
     seed = int(cfg.get("project", {}).get("random_seed", 42))
     rng = np.random.default_rng(seed)
+>>>>>>> origin/main
 
 def _sigmoid(z: np.ndarray) -> np.ndarray:
     # Clip stops overflow: exp(40) is inf; the label would become all 1s.
@@ -258,4 +264,8 @@ def _timeseries(rng, sepsis: pd.DataFrame, hours: int) -> pd.DataFrame:
                 "sbp": float(row["sbp"] + rng.normal(0, 5)),
                 "spo2": float((row.get("spo2") or 96) + rng.normal(0, 1)),
             })
+<<<<<<< HEAD
     return pd.DataFrame(frames)
+=======
+    return pd.DataFrame(frames)
+>>>>>>> origin/main

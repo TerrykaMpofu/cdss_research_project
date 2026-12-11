@@ -2,7 +2,15 @@
 
 The Escalation Agent **never auto-acts**. When the automated graph finds a discrepancy or an alert that needs a clinical decision, it writes a queue record and the GUI waits for a person.
 
+
+**Week 11 implementation.** The Gradio dashboard and
+`record_clinician_action()` are implemented in
+`src/dashboard/app.py`. The interface allows clinicians
+to Approve, Modify, or Deny a recommendation and records
+each action in the audit log.
+
 ![GUI station](../figures/08_sepsis_sage_visual_pipeline.png)
+![Week 11 HITL architecture](../figures/22_week11_hitl_architecture.png)
 
 ---
 

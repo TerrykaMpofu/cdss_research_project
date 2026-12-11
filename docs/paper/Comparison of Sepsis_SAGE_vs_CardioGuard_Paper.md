@@ -1,3 +1,9 @@
+
+
+
+# **Please check the README.md of this folder** 
+
+
 # Comparison of Sepsis-SAGE vs CardioGuard
 
 **One course paper.** Evaluate both tracks in the same write-up and compare agentic AI for an **acute** condition (ICU sepsis / Sepsis-3) versus a **chronic** condition (cardiovascular risk and medication safety).
@@ -111,6 +117,47 @@ Ask explicitly:
 5. What stayed **identical** (verify-before-impute, `auto_acted=False`, audit JSONL)?
 
 **You must not claim** “agents beat XGBoost.” **You may claim** “agents verified, escalated, and recorded; learner AUROC is reported separately for each track.”
+
+
+## section 6 reference:
+
+The comparison between Sepsis-SAGE and CardioGuard evaluates how the same agentic CDSS workflow behaves in two different clinical settings: acute sepsis detection and chronic cardiovascular risk assessment. The Week 10 evaluation used synthetic hold-out data with 113 cases per track. The Week 11 human-in-the-loop (HITL) evaluation used seven scripted teaching cases to demonstrate clinician actions.
+
+
+| Metric | Sepsis-SAGE (acute) | CardioGuard (chronic) | Interpretation |
+|---|---|---|---|
+| human_review_rate | 58.4% (66/113) | 54.9% (62/113) | Sepsis-SAGE routed more cases to human review, mainly due to acute risk thresholds and qSOFA. CardioGuard used PCE risk categories and model disagreement. |
+| verification_fail_rate | 5.3% (6/113) | 8.8% (10/113) | CardioGuard had more verification failures in the synthetic hold-out. Verification failures indicate incomplete or unacceptable input data, not necessarily incorrect predictions. |
+| qc_fail_rate | N/A — not evaluated | N/A — not evaluated | Validation/QC was defined in the planned architecture but was not executed in the current pipeline. |
+| Top 3 reason codes | `sepsis_high_risk` (31), `sepsis_ambiguous` (30), `qsofa_at_least_2` (8) | `pce_high_risk` (57), `comparator_disagreement` (57), `pce_intermediate` (21) | Sepsis-SAGE mainly escalated based on acute predicted risk and physiological indicators, while CardioGuard focused on PCE risk and disagreement with the ML model. Reason codes can overlap. |
+| Comparator disagreement rate | Not separately calculated (XGBoost vs. qSOFA) | 50.4% (57/113) | CardioGuard explicitly measured ML–PCE disagreement. The equivalent ML–qSOFA rate for Sepsis-SAGE remains to be calculated.|
+| HITL Approve / Modify / Deny (subset) | 2 / 1 / 2 (n=5) | 0 / 1 / 1 (n=2) | All seven scripted clinician actions were recorded in Week 11. These demonstrate HITL functionality rather than actual clinician behavior. |
+
+
+The results show different escalation patterns between acute and chronic care. Sepsis-SAGE had a higher human-review rate (58.41%) than CardioGuard (54.9%), while CardioGuard had more verification failures (8.8% versus 5.3%). Sepsis-SAGE emphasized recent vital signs, laboratory freshness, predicted risk, and qSOFA, whereas CardioGuard considered a 365-day visit window, PCE risk, and model disagreement. Hospital_B had higher lactate missingness (11.6%), which increased verification failures in the acute track, although a direct hospital-level comparison with CardioGuard was not performed. Both tracks followed verify-before-impute, kept `auto_acted=False`, and recorded decisions in JSONL audit logs. The Week 11 HITL demonstrations confirmed that clinician actions were documented without automatic clinical interventions.
+
+The dual-blockade medication interaction check is specified in the project guides but has not yet been implemented in the Treatment Agent. Therefore, its effect on CardioGuard escalation relative to the 7.5% PCE threshold could not be evaluated.
+
+The `qc_fail_rate` was hard-coded to 0.0 as a placeholder because the Validation/QC agent had not yet been implemented or executed through Week 11. Therefore, this value does not represent an actual QC failure rate.
+
+Therefore, these findings support the agents' verification, escalation, and auditing capabilities, not improved predictive AUROC or clinical effectiveness.
+
+
+### Week 12 - H1 Ablation and Stress Testing
+
+Week 12 evaluated whether changing the agent execution order affects data verification and escalation. We compared the official verify-before-impute pipeline with a swapped impute-before-verify pipeline using 60 synthetic hold-out records per track.
+
+| Metric | Sepsis-SAGE (acute) | CardioGuard (chronic) |
+|---|---|---|
+| Verification failures (official) | 5.0% (3/60) | 8.3% (5/60) |
+| Verification failures (swapped) | 0.0% (0/60) | 8.3% (5/60) |
+| Human review (official) | 56.7% (34/60) | 55.0% (33/60) |
+| Human review (swapped) | 55.0% (33/60) | 55.0% (33/60) |
+
+For Sepsis-SAGE, three verification failures were no longer detected when imputation occurred before verification. In the missing-lactate teaching case, `verification.ok` changed from `False` to `True`, although the case remained in `human_review` under both orders. CardioGuard's verification failures remained unchanged because imputation did not modify visit-freshness information.
+
+These results support H1 by showing that premature imputation can hide missing clinical measurements. The median pipeline execution time was 65.7 ms across 126 timed runs. These findings demonstrate workflow behavior using synthetic data, not improved clinical outcomes.
+
 
 ## 7. Discussion
 

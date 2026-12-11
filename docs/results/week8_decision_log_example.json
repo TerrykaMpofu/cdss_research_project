@@ -20,7 +20,11 @@
       "qsofa": 3
     },
     "risk": {
+<<<<<<< HEAD
+      "probability": 0.37224042415618896,
+=======
       "probability": 0.27563419938087463,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
@@ -57,7 +61,11 @@
       "qsofa": 2
     },
     "risk": {
+<<<<<<< HEAD
+      "probability": 0.6078553795814514,
+=======
       "probability": 0.6803452372550964,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
@@ -92,7 +100,11 @@
       "qsofa": 0
     },
     "risk": {
+<<<<<<< HEAD
+      "probability": 0.12311802059412003,
+=======
       "probability": 0.10937973856925964,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
