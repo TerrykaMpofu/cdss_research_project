@@ -138,4 +138,8 @@ def _queue_row(payload: Dict[str, Any]) -> Dict[str, Any]:
         "route": payload.get("route"),
         "reasons": list(payload.get("reasons") or []),
         "auto_acted": False,
+<<<<<<< HEAD
     }
+=======
+    }
+>>>>>>> origin/main

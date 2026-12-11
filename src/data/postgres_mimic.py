@@ -193,4 +193,8 @@ def inventory(conn, cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
             out["missing"].append(f"{schema}.{table}")
     derived = settings["derived_schema"]
     out["derived_present"] = derived in out["schemas"]
+<<<<<<< HEAD
     return out
+=======
+    return out
+>>>>>>> origin/main

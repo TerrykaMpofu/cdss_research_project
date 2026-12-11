@@ -42,5 +42,9 @@ Thumbs.db
 # Test / coverage
 .pytest_cache/
 .coverage
+<<<<<<< HEAD
 htmlcov/
 .mplconfig/
+=======
+htmlcov/
+>>>>>>> origin/main

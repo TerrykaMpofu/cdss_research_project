@@ -80,4 +80,8 @@ def plain_language(explanation: Dict[str, Any], state: Dict[str, Any]) -> str:
         bits.append(f"{name}={val:.2f} {direction} the score ({shap_v:+.3f}).")
     # Required disclaimer: SHAP ≠ physiology and this is not a diagnosis.
     bits.append("This describes the fitted model, not a diagnosis. Teaching prototype.")
+<<<<<<< HEAD
     return " ".join(bits)
+=======
+    return " ".join(bits)
+>>>>>>> origin/main

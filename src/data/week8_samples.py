@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 """Teaching rows for Agent v1. These are not MIMIC patients.
 
 MIMIC-IV 3.1 samples are built at runtime by scripts/week8_mimic_samples.py
 and written under artifacts/, which is gitignored.
+=======
+
+"""Teaching rows for Agent v1. These are not MIMIC patients.
+
+MIMIC-IV 3.1 samples are built at runtime by
+scripts/week8_mimic_samples.py.
+>>>>>>> origin/main
 """
 
 from __future__ import annotations
@@ -98,6 +106,10 @@ TEACHING_SAMPLES: List[Dict[str, Any]] = [
         "a1c": 5.8,
         "last_visit_days_ago": 500,
     },
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
     {
         "patient_id": "TEACH_S_QUIET",
         "track": "sepsis_sage",
@@ -117,4 +129,8 @@ TEACHING_SAMPLES: List[Dict[str, Any]] = [
         "last_vital_hours_ago": 0.5,
         "last_lab_hours_ago": 2,
     },
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
 ]

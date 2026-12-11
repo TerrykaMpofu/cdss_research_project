@@ -1,8 +1,12 @@
+<<<<<<< HEAD
 """Week 6 teaching file (SQLite).
 
 Week 7 does not use this module. The public architecture is one PostgreSQL
 database: full MIMIC-IV plus schema cdss. See src/data/postgres_store.py.
 
+=======
+"""Week 6 teaching database (SQLite).
+>>>>>>> origin/main
 
 Why a database at all?
 ----------------------
@@ -251,4 +255,8 @@ def record_shap(cfg: Dict[str, Any], run_id: str, payload: Dict[str, Any]) -> No
         )
         conn.commit()
     finally:
+<<<<<<< HEAD
         conn.close()
+=======
+        conn.close()
+>>>>>>> origin/main

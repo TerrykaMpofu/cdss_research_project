@@ -24,4 +24,8 @@ if __name__ == "__main__":
     code = main(["--mode", "download"])
     if code:
         raise SystemExit(code)
+<<<<<<< HEAD
     raise SystemExit(main(["--mode", "train"]))
+=======
+    raise SystemExit(main(["--mode", "train"]))
+>>>>>>> origin/main

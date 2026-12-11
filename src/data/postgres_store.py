@@ -159,8 +159,12 @@ def _clean(value: Any) -> Any:
         pass
     return value
 
+<<<<<<< HEAD
 # the following function stores the Cleveland 
 # statistics in PostgreSQL.
+=======
+
+>>>>>>> origin/main
 def _replace_moments(conn, schema: str, uci: Dict[str, Any]) -> int:
     heart = uci.get("heart") or {}
     note = (
@@ -178,8 +182,12 @@ def _replace_moments(conn, schema: str, uci: Dict[str, Any]) -> int:
             )
     return len(rows)
 
+<<<<<<< HEAD
 ## _replace_cardio(...) stores the CardioGuard
 #  synthetic patient records in cdss.patients.
+=======
+
+>>>>>>> origin/main
 def _replace_cardio(conn, schema: str, patients: pd.DataFrame) -> int:
     cardio = patients.loc[patients["track"] == "cardioguard"].copy()
     if cardio.empty:
@@ -283,4 +291,8 @@ def cohort_frame(cfg: Optional[Dict[str, Any]] = None) -> pd.DataFrame:
             )
         return pd.DataFrame(rows)
     finally:
+<<<<<<< HEAD
         conn.close()
+=======
+        conn.close()
+>>>>>>> origin/main

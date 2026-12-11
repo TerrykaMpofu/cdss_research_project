@@ -107,4 +107,8 @@ def vignette_check() -> Dict[str, float]:
         "White man": dict(sex_male=1, race_aa=0, race="White"),
         "Black man": dict(sex_male=1, race_aa=1, race="Black"),
     }
+<<<<<<< HEAD
     return {k: pce_risk({**base, **v})["probability"] for k, v in labels.items()}
+=======
+    return {k: pce_risk({**base, **v})["probability"] for k, v in labels.items()}
+>>>>>>> origin/main

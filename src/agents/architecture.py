@@ -116,4 +116,8 @@ def message_keys() -> List[str]:
         for key in ROLES[name]["writes"]:
             if key not in keys:
                 keys.append(key)
+<<<<<<< HEAD
     return keys
+=======
+    return keys
+>>>>>>> origin/main

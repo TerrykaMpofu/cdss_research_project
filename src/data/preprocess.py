@@ -97,4 +97,8 @@ def attach_qsofa(patients: pd.DataFrame) -> pd.DataFrame:
     """Vector helper used by train.py so every sepsis row has a comparator."""
     out = patients.copy()
     out["qsofa"] = out.apply(qsofa_points, axis=1)
+<<<<<<< HEAD
     return out
+=======
+    return out
+>>>>>>> origin/main

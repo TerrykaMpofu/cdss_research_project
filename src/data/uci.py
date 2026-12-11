@@ -55,4 +55,8 @@ def load_uci_summaries(cfg: Dict[str, Any]) -> Dict[str, Any]:
             "diabetes": FALLBACK["diabetes"],
             "used_network": False,
             "error": str(exc),
+<<<<<<< HEAD
         }
+=======
+        }
+>>>>>>> origin/main

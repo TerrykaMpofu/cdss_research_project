@@ -62,4 +62,8 @@ def build_estimator(name: str, cfg: Dict[str, Any]):
         return GradientBoostingClassifier(
             n_estimators=200, max_depth=3, learning_rate=0.08, random_state=seed,
         )
+<<<<<<< HEAD
     raise ValueError(f"Unknown estimator {name}. Use logistic_regression, random_forest, xgboost.")
+=======
+    raise ValueError(f"Unknown estimator {name}. Use logistic_regression, random_forest, xgboost.")
+>>>>>>> origin/main

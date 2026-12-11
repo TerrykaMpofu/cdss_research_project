@@ -22,7 +22,11 @@
       "qsofa": 3
     },
     "risk": {
+<<<<<<< HEAD
       "probability": 0.37224042415618896,
+=======
+      "probability": 0.27563419938087463,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
@@ -34,14 +38,22 @@
     "escalation": {
       "route": "human_review",
       "reasons": [
+<<<<<<< HEAD
         "sepsis_high_risk",
+=======
+        "sepsis_ambiguous",
+>>>>>>> origin/main
         "qsofa_at_least_2"
       ],
       "auto_acted": false
     },
     "explanation": {
       "method": "shap_tree",
+<<<<<<< HEAD
       "plain_language": "Route human_review. Reasons: sepsis_high_risk, qsofa_at_least_2. sepsis_sage: model probability 0.372. Comparator=3. lactate=3.40 raised the score (+1.316). wbc=16.20 lowered the score (-0.488). platelets=140.00 lowered the score (-0.365). sbp=88.00 lowered the score (-0.355). creatinine=1.60 lowered the score (-0.289). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+=======
+      "plain_language": "Route human_review. Reasons: sepsis_ambiguous, qsofa_at_least_2. sepsis_sage: model probability 0.276. Comparator=3. lactate=3.40 raised the score (+1.256). wbc=16.20 lowered the score (-0.574). creatinine=1.60 lowered the score (-0.484). platelets=140.00 lowered the score (-0.403). sbp=88.00 lowered the score (-0.368). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+>>>>>>> origin/main
       "hallucination": false,
       "route_copied_from": "human_review"
     },
@@ -78,7 +90,11 @@
       "qsofa": 2
     },
     "risk": {
+<<<<<<< HEAD
       "probability": 0.6078553795814514,
+=======
+      "probability": 0.6803452372550964,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
@@ -98,7 +114,11 @@
     },
     "explanation": {
       "method": "shap_tree",
+<<<<<<< HEAD
       "plain_language": "Route human_review. Reasons: verification_failed, sepsis_high_risk, qsofa_at_least_2. sepsis_sage: model probability 0.608. Comparator=2. resp_rate=24.00 raised the score (+0.455). wbc=13.10 raised the score (+0.370). creatinine=1.10 raised the score (+0.289). map=70.00 lowered the score (-0.233). temperature=37.80 raised the score (+0.197). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+=======
+      "plain_language": "Route human_review. Reasons: verification_failed, sepsis_high_risk, qsofa_at_least_2. sepsis_sage: model probability 0.680. Comparator=2. resp_rate=24.00 raised the score (+0.450). creatinine=1.10 raised the score (+0.401). wbc=13.10 raised the score (+0.306). temperature=37.80 raised the score (+0.203). age=71.00 raised the score (+0.130). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+>>>>>>> origin/main
       "hallucination": false,
       "route_copied_from": "human_review"
     },
@@ -133,7 +153,11 @@
       "qsofa": 0
     },
     "risk": {
+<<<<<<< HEAD
       "probability": 0.12311802059412003,
+=======
+      "probability": 0.10937973856925964,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
@@ -151,7 +175,11 @@
     },
     "explanation": {
       "method": "shap_tree",
+<<<<<<< HEAD
       "plain_language": "Route human_review. Reasons: verification_failed. sepsis_sage: model probability 0.123. Comparator=0. sbp=124.00 lowered the score (-0.383). lactate=1.20 lowered the score (-0.374). wbc=9.40 lowered the score (-0.366). creatinine=0.90 raised the score (+0.257). age=58.00 lowered the score (-0.165). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+=======
+      "plain_language": "Route human_review. Reasons: verification_failed. sepsis_sage: model probability 0.109. Comparator=0. lactate=1.20 lowered the score (-0.387). sbp=124.00 lowered the score (-0.371). wbc=9.40 lowered the score (-0.341). resp_rate=18.00 lowered the score (-0.226). creatinine=0.90 raised the score (+0.153). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+>>>>>>> origin/main
       "hallucination": false,
       "route_copied_from": "human_review"
     },
@@ -291,7 +319,11 @@
       "qsofa": 0
     },
     "risk": {
+<<<<<<< HEAD
       "probability": 0.0162041112780571,
+=======
+      "probability": 0.017335394397377968,
+>>>>>>> origin/main
       "model_name": "xgboost",
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
@@ -307,7 +339,11 @@
     },
     "explanation": {
       "method": "shap_tree",
+<<<<<<< HEAD
       "plain_language": "Route observe. Reasons: none. sepsis_sage: model probability 0.016. Comparator=0. resp_rate=14.00 lowered the score (-1.069). age=40.00 lowered the score (-0.893). temperature=36.80 lowered the score (-0.762). creatinine=0.80 raised the score (+0.554). sbp=128.00 lowered the score (-0.447). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+=======
+      "plain_language": "Route observe. Reasons: none. sepsis_sage: model probability 0.017. Comparator=0. resp_rate=14.00 lowered the score (-0.903). age=40.00 lowered the score (-0.785). temperature=36.80 lowered the score (-0.583). sbp=128.00 lowered the score (-0.497). lactate=0.80 lowered the score (-0.384). This describes the fitted model, not a diagnosis. Teaching prototype. auto_acted is false.",
+>>>>>>> origin/main
       "hallucination": false,
       "route_copied_from": "observe"
     },
@@ -345,7 +381,11 @@
       "tool": "joblib.load",
       "tool_path": "artifacts/models/sepsis_sage_primary.joblib",
       "tool_ok": false,
+<<<<<<< HEAD
       "error": "model tool missing: C:\\Users\\Student\\CDSS\\cdss_research_project\\artifacts\\models_missing_on_purpose\\sepsis_sage_primary.joblib",
+=======
+      "error": "model tool missing: artifacts/models/sepsis_sage_primary.joblib",
+>>>>>>> origin/main
       "threshold": 0.35,
       "qsofa": 3
     },

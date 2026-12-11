@@ -42,4 +42,8 @@ def test_missing_model_is_a_tool_failure_not_a_made_up_score(tmp_path):
     state = AgentPipeline(cfg).run(TEACHING_SAMPLES[0])
     assert state["risk"]["tool_ok"] is False
     assert state["risk"]["probability"] is None
+<<<<<<< HEAD
     assert state["auto_acted"] is False
+=======
+    assert state["auto_acted"] is False
+>>>>>>> origin/main
