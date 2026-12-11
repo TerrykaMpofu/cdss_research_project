@@ -27,7 +27,7 @@ Both tracks use the same five-agent architecture, with different clinical inputs
 
 | Deliverable | Direct Link |
 |---|---|
-| Comparative research paper | [Sepsis-SAGE vs. CardioGuard Paper](cdss_research_project/docs/paper/Comparing_Agentic_Clinical_Decision_Support_for_Sepsis_and_ASCVD_Risk_IEEE.pdf) |
+| Comparative research paper | [Sepsis-SAGE vs. CardioGuard Paper](docs/paper/Comparing_Agentic_Clinical_Decision_Support_for_Sepsis_and_ASCVD_Risk_IEEE.pdf) |
 | Open-source vs. enterprise analysis | [Enterprise vs. Open-source Memo](docs/enterprise_vs_opensource_memo.md) |
 | Presentation slides | [Research Presentation](docs\presentation\Agentic_CDS_Sepsis_CVD.pdf) |
 | Recorded presentation | [Presentation Video](docs\presentation\CDSS_Research_Presentation_Video.mp4) |
