@@ -22,6 +22,8 @@ from src.utils.logging_utils import append_jsonl
 CLINICIAN_ACTIONS = ("approve", "modify", "deny")
 
 # Fields a clinician may edit under Modify. Source vitals stay immutable.
+# Restrict modifications to notes and follow-up requests to preserve
+# the original clinical measurements used for risk assessment.
 MODIFY_ALLOWED_KEYS = (
     "risk_band_note",
     "discussion_points",
@@ -41,6 +43,8 @@ def record_clinician_action(
     action = (action or "").strip().lower()
     if action not in CLINICIAN_ACTIONS:
         raise ValueError(f"action must be one of {CLINICIAN_ACTIONS}")
+    # Require an explanation for Modify and Deny actions to preserve
+    # the rationale for reviewer decisions in the audit record.
     note_text = (notes or "").strip()
     if action in ("modify", "deny") and not note_text:
         raise ValueError(f"{action} requires a clinician note")
@@ -56,6 +60,9 @@ def record_clinician_action(
     risk = dict(last_state.get("risk") or {})
     verification = dict(last_state.get("verification") or {})
 
+    # Record the reviewer decision and the preceding risk assessment.
+    # The prototype logs decisions without executing clinical actions,
+    # placing medication orders, or writing changes to an EHR.
     record = {
         "event": "clinician_override",
         "patient_id": patient_id or patient.get("patient_id"),
@@ -74,7 +81,8 @@ def record_clinician_action(
     }
     if action == "modify":
         record["diff"] = diff
-        # Immutable snapshot of source vitals so a later reader can prove they were not edited.
+        # Snapshot of source clinical measurements for audit traceability.
+        # Modify actions cannot change these measurements through the interface.
         record["source_vitals_immutable"] = {
             key: patient.get(key)
             for key in (
@@ -117,6 +125,8 @@ def format_case_panel(state: Dict[str, Any]) -> str:
         comparator = risk.get("pce")
         comparator_name = "PCE"
 
+    # Present verification status separately from the predicted risk.
+    # Missing or stale data remain visible even when a model returns a score.
     missing = verification.get("missing_fields") or []
     stale = verification.get("stale_fields") or []
     chips = []
@@ -198,6 +208,9 @@ def launch_dashboard(
     def _load_and_run(patient_id: str) -> Tuple[str, str, str]:
         state = run_case(cfg, sample_by_id(patient_id))
         session["state"] = state
+        # Highlight cases routed for human review while allowing reviewer
+        # actions on other teaching cases for demonstration purposes.
+        # All actions are recorded; none automatically execute clinical care.
         needs = "human_review — choose Approve, Modify, or Deny" if case_needs_human(state) else (
             f"route is `{(state.get('escalation') or {}).get('route')}` — "
             "override is still allowed; the three buttons still append to the audit log"

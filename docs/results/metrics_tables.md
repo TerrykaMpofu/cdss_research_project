@@ -151,7 +151,7 @@ not clinical effectiveness or diagnostic accuracy.
 
 See `docs/figures/23_week11_override_counts.png`.
 
-## H1 ablation-week12 (Suha's results)
+## H1 ablation-week12 (Our results)
 
 ## Week 12 — H1 Ablation and Stress Testing
 

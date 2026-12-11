@@ -54,7 +54,7 @@ Week 12 must fill `ablation_summary`, compare official order with impute-then-ve
 ---
 
 
-## 6. Machine notes (Suha's Laptop)
+## 6. Machine notes (Local Laptop)
 
 | Item                        | Value |
 | :-------------------------- | :---- |

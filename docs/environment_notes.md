@@ -90,7 +90,7 @@ Each student fills this table for the laptop that ran the load. Leave the counts
 | Password location | `.env` only |
 
 
-### Added by Suha: Cleveland Statistics Used for Synthetic CardioGuard Generation
+### Cleveland Statistics Used for Synthetic CardioGuard Generation
 
 | Feature | Value |
 |---|---:|
@@ -109,7 +109,7 @@ Each student fills this table for the laptop that ran the load. Leave the counts
 
 
 **Challenge.** If a teammate cannot reproduce your AUROC, which three facts from this page would you send first?
-Answer by Suha:
+Answer :
 1. Python version and execution environment.
 2. Dataset version, cohort source, and patient counts.
 3. Model configuration and random seed (including seed 42 for synthetic data)
@@ -326,7 +326,7 @@ Week 9 implementation and execution requirements are complete. Diagnosis, Treatm
 
 ### Environment and Execution
 
-Week 12 was executed on the Windows 11 VM using VS Code and the existing Python 3.9.13 virtual environment (`.venv`). The implementation was integrated into the original `cdss_research_project` repository on the `suha-cdss-work` branch.
+Week 12 was executed on the Windows 11 VM using VS Code and the existing Python 3.9.13 virtual environment (`.venv`). The implementation was integrated into the original `cdss_research_project` repository.
 
 The experiment used the existing locked Week 6 models without retraining. Evaluation was performed using synthetic hold-out data and teaching vignettes.
 

@@ -53,18 +53,13 @@ LAYER_B_KEYS = (
     "top_reason_codes",
 )
 
-#Prof's values:
-#  PUBLISHED_WEEK6_AUROC = {
-#     "sepsis_sage": 0.655,
-#     "cardioguard": 0.590,
-# }
-
-#Suha's: 
+# Reference AUROC values from the baseline model evaluation.
+# These values are retained for comparison and are not recalculated
+# from the agentic evaluation cohort.
 PUBLISHED_WEEK6_AUROC = {
     "sepsis_sage": 0.606,
     "cardioguard": 0.538,
 }
-
 
 def evaluate_models(patients, bundles, cfg) -> Dict[str, Dict[str, Any]]:
     """Score the locked joblib on this draw's hold-out. Do not refit."""
@@ -95,6 +90,9 @@ def evaluate_agents(patients, cfg, bundles=None, n: Optional[int] = None) -> Dic
         labels = np.array([row["label"] for row in rows], dtype=int)
         agent_p = np.array([row["agent_probability"] for row in rows], dtype=float)
         direct = np.array([row["direct_probability"] for row in rows], dtype=float)
+        # Compare direct and agent-returned probabilities on the same cases.
+        # Only cases with valid scores from both paths are included in the
+        # AUROC comparison to avoid differences caused by unequal samples.
         mask = np.isfinite(agent_p) & np.isfinite(direct)
         agent_auroc = _safe_auroc(labels[mask], agent_p[mask])
         direct_auroc = _safe_auroc(labels[mask], direct[mask])
@@ -173,7 +171,9 @@ def ablation_summary(cfg: Optional[Dict[str, Any]] = None, *, holdout_limit: int
         path = resolve_path(eval_cfg, key)
         if path.is_file():
             path.unlink()
-
+    # Test whether changing the order of verification and imputation
+    # conceals missing clinical information or changes escalation decisions.
+    # The swapped order is an experimental ablation, not the intended workflow.
     stress = _stress_vignettes(eval_cfg)
     holdout = _holdout_order_rates(eval_cfg, limit=holdout_limit)
     timings = [row["seconds"] for row in stress if row.get("seconds") is not None]
@@ -292,6 +292,8 @@ def _stress_vignettes(cfg: Dict[str, Any]) -> List[Dict[str, Any]]:
     root = project_root()
     broken = dict(cfg)
     broken["paths"] = dict(cfg.get("paths") or {})
+    # Simulate an unavailable prediction model to evaluate whether
+    # the agentic workflow handles tool failure without automatic action.
     broken["paths"]["models_dir"] = str(root / "artifacts" / "models_missing_on_purpose")
     Path(broken["paths"]["models_dir"]).mkdir(parents=True, exist_ok=True)
 
@@ -426,6 +428,8 @@ def holdout_frame(patients: pd.DataFrame, track: str, target: str, cfg: Dict[str
     test_size = float(cfg.get("models", {}).get("test_size", 0.25))
     seed = int(cfg.get("project", {}).get("random_seed", 42))
     index = np.arange(len(frame))
+    # Use the configured random seed and stratify by outcome to obtain
+    # a reproducible holdout while preserving the target class distribution.
     _, holdout_index = train_test_split(
         index, test_size=test_size, random_state=seed, stratify=y,
     )
@@ -460,7 +464,11 @@ def comorbidity_band(count: Any) -> str:
 
 
 def missing_lactate_by_hospital(patients: pd.DataFrame) -> Dict[str, Dict[str, float]]:
-    """Raw sepsis rows, before the hold-out split. This is the Obermeyer mechanism."""
+    """Measure hospital-level lactate missingness in the full synthetic sepsis cohort.
+    
+    This descriptive analysis examines variation in data availability.
+    It does not establish clinical bias or healthcare disparities.
+    """
     sepsis = patients.loc[patients["track"] == "sepsis_sage"]
     out = {}
     for hospital, group in sepsis.groupby("hospital_id"):
@@ -517,6 +525,8 @@ def _layer_b(rows: List[dict]) -> Dict[str, Any]:
         "n": len(rows),
         "human_review_rate": _rate(rows, lambda row: row["route"] == "human_review"),
         "verification_fail_rate": _rate(rows, lambda row: not row["verification_ok"]),
+        # The Validation/QC agent is not implemented in this workflow.
+        # A zero value is a reporting placeholder, not evidence of passed QC.
         "qc_fail_rate": 0.0,
         "pipeline_error_rate": _rate(rows, lambda row: not row["tool_ok"]),
         "audit_complete_rate": _rate(rows, lambda row: row["audit_written"]),

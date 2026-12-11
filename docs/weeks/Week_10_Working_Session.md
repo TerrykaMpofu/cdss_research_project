@@ -128,7 +128,7 @@ Week 10 stops when a person can sit in front of the score, the route, and the su
 
 ---
 
-## Challenge questions( Suha's Answers added to the Challenge log)
+## Challenge questions( Answers added to the Challenge log)
 
 **W10.1** The agent AUROC equals the direct AUROC. Why is that the expected Layer A result?
 

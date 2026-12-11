@@ -37,7 +37,7 @@ The Week 12 implementation used the existing locked Week 6 models without retrai
 On `TEACH_S_MISSING_LACTATE`, official order keeps `verification.ok=false` and routes to `human_review`. Impute-then-verify fills lactate and can flip verification to true. That is the trust gap the course measures. Stale vitals/visits still fail under both orders because age fields are not rewritten.
 
 
-**Suha's Findings**
+**Findings**
 
 Week 12 compared the official verification-before-imputation pipeline with a swapped imputation-before-verification pipeline using 60 synthetic hold-out records per track.
 
@@ -61,11 +61,11 @@ These findings support H1 by showing that verifying raw data before imputation p
 
 Teaching prototype. No BAA. No EHR write-back. Not multi-site prospective validation. Cite Cherecheș (2026) and FDA AI/SaMD lifecycle draft. Full paragraph in the working session / paper section.
 
-**Suha's addition** 
+**Note** 
 
 Our implementation remains a teaching prototype evaluated using synthetic data and scripted cases. We have not conducted prospective clinical validation, and the system does not have an operational hospital EHR integration or business associate agreement for clinical deployment. These limitations should be considered alongside the clinical validation concerns discussed by Cherecheș (2026) and the FDA's AI-enabled medical device lifecycle guidance.
 
-The Treatment and Validation/QC Agents remain unimplemented. Therefore, dual-drug-blockade detection has not been demonstrated, and an actual `qc_fail_rate` has not been measured.
+The Treatment and Validation/QC Agents remain unimplemented and planned as future work. Therefore, dual-drug-blockade detection has not been demonstrated, and an actual `qc_fail_rate` has not been measured.
 
 ---
 
@@ -75,19 +75,15 @@ The Treatment and Validation/QC Agents remain unimplemented. Therefore, dual-dru
 
 Week 13 drafts the PowerPoint, README, and rehearsal from these files. Do not invent new AUROCs.
 
-**Suha's Addition**
-
-I guess we also need to determine whether there will be enough time to implement and test the Treatment Agent for dual drug blockade and the Validation/QC Agent for measuring `qc_fail_rate`. These features remain outstanding and may need to be prioritized against the final submission requirements.
 ---
 
-## 6. Machine notes (Suha's)
+## 6. Machine notes 
 
 | Item | Value |
 |---|---|
 | OS | Windows 11 VM |
 | Development environment | VS Code, PowerShell |
 | Python | 3.9.13 (`.venv`) |
-| Git branch | `suha-cdss-work` |
 | Week 12 JSON generated | Yes |
 | Hold-out size | 60 per track |
 | Median time-to-recommendation | 0.0657 seconds |

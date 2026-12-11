@@ -129,7 +129,7 @@ Open `notebooks/week11_hitl.ipynb`. Read the saved JSON. Do not refit. Fill `doc
 
 ---
 
-## Challenge questions ( Suha's Answers added to the Challenge log)
+## Challenge questions ( Answers added to the Challenge log)
 
 **W11.1** Why must Modify and Deny require a note while Approve may be empty in the reference script?
 

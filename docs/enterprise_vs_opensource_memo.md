@@ -1,6 +1,6 @@
 # Enterprise vs open-source agentic AI 
 
-## Your open-source build (filled by Suha)
+## Your open-source build 
 
 - Orchestrator: Our project, until week 11, uses an AgentPipeline that connects 5 sequential agaents: Data Verification, Preprocessing, Risk Scoring, Escalation.and Explanation/Audit. The Config.yaml file has the rules to control escalation. 
 - LLM: We use a mock LLM to deliver plain language explanations of the agent's recommendations. It is important to know that the LLM is not used to make decisions or select the escalation route. The routing is determined by the Escalation agent.  
@@ -9,7 +9,7 @@
 - Where it runs (Colab / laptop): I run my implementation on a Windows 11 virtual machine that I access remotely through my laptop. The environment uses Python 3.9, VS Code, and PostgreSQL.
 
 
-## Comparison table - Enterprise vs. Open-Source Comparison (filled by Suha)
+## Comparison table - Enterprise vs. Open-Source Comparison 
 
 | Comparison axis | Our open-source CDSS | Microsoft Copilot Studio / Azure AI Foundry | AWS Bedrock Agents | Google Vertex AI Agent Builder | OpenAI agent platforms |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@
 
 
 
-## ROI and integration parameters (filled by Suha)
+## ROI and integration parameters 
 
 | Parameter | Our open-source CDSS | Enterprise cloud platforms |
 |---|---|---|
@@ -39,7 +39,7 @@
 
 
 
-## Discussion (Suha)
+## Discussion 
 
 Although our CDSS project has successfully implemented the agent workflow, risk prediction models, and clinician override interface, I believe there are still several challenges that would prevent its deployment in a real hospital. Even if our models achieved a strong AUROC, that alone would not guarantee safe clinical decisions. Our evaluations have mainly used synthetic data, and we have not yet validated Sepsis-SAGE on a full MIMIC-IV clinical cohort. In addition, a hospital would require stronger security controls, reliable EHR integration, and testing with clinicians before using the system in patient care.
 

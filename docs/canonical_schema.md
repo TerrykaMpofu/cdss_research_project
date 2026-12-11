@@ -17,7 +17,7 @@ Hourly ICU vitals (Sepsis-SAGE): `patient_id`, `hour`, plus the vital columns ab
 
 **Challenge.** Before you write a generator, pick one MIMIC-IV table and write the join keys you will use to fill `last_lab_hours_ago`.
 
-Answer (SUHA): **Challenge — MIMIC-IV laboratory freshness**
+Answer: **Challenge — MIMIC-IV laboratory freshness**
 
 I already started building a Sepsis-SAGE cohort using the MIMIC-IV demo dataset in my `CDSS_Sepsis_with_config_file.ipynb` notebook. I used `icustays` as the base table and joined it with `patients` using `subject_id`. I also used `hadm_id` to identify hospital admissions associated with the configured sepsis ICD-10 codes. After selecting adult ICU stays, I extracted vital signs from `chartevents` by joining on `stay_id` and selecting measurements within the first four hours of ICU admission.
 

@@ -1,6 +1,15 @@
-# Presentation deliverables (you create)
+# Research Presentation Documentation
 
-- `CDSS_Research_Presentation.pptx` (or Google Slides export)
-- `CDSS_Presentation.mp4` (8–10 minutes)
+This directory contains the final research presentation, its supporting materials, and the recorded video for the Sepsis-SAGE and CardioGuard comparison study.
 
-Follow `SLIDE_OUTLINE.md`. Insert figures from `docs/figures/`.
+## Directory Contents
+
+| File / Folder | Description |
+|---|---|
+| `.gitkeep` | Placeholder file used to preserve the directory in Git. |
+| `README.md` | Documentation describing the contents of this directory. |
+| `SLIDE_OUTLINE.md` | Guidelines and outline used to structure the research presentation. |
+| `Agentic_CDS_Sepsis_CVD.pdf` | PDF version of the final research presentation. |
+| `Agentic_CDS_Sepsis_CVD.ppsx` | PowerPoint Show file that opens directly in slideshow mode. |
+| `Agentic_CDS_Sepsis_CVD.pptx` | Editable PowerPoint version of the final presentation. |
+| `CDSS_Research_Presentation_Video` | Recorded video of the research presentation. |

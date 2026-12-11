@@ -17,6 +17,10 @@ from src.agents.preprocessing import PreprocessingAgent
 from src.agents.risk_scoring import RiskScoringAgent
 from src.data.preprocess import impute_for_scoring
 
+# The implemented workflow contains five agents.
+# Diagnosis Support, Treatment and Medication Safety, and
+# Validation and Quality Control remain outside this pipeline
+# and are planned for future work.
 WEEK8_NODES: List[str] = [
     "data_verification",
     "preprocessing",
@@ -51,6 +55,8 @@ class AgentPipeline:
             # That is the H1 anti-pattern: imputation hides the trust gap.
             working = impute_for_scoring(raw, self.cfg, already_verified=False)
         else:
+            # Official policy: verify the original patient record before imputation
+            # so missing clinical measurements remain detectable.
             working = raw
 
         state: Dict[str, Any] = {
@@ -67,8 +73,12 @@ class AgentPipeline:
             "escalation": EscalationAgent(self.cfg),
             "explanation_audit": ExplanationAuditAgent(self.cfg),
         }
+        # Execute the five implemented agents sequentially.
+        # Each agent updates the shared state for the next agent.
         for name in WEEK9_NODES:
             state.update(agents[name].run(state))
+        # Safety restriction: the prototype does not automatically execute
+        # clinical interventions. Escalation decisions require human oversight.
         state["auto_acted"] = False
         state["week9_nodes"] = list(WEEK9_NODES)
         state["order"] = order

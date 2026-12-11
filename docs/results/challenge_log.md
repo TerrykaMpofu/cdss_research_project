@@ -8,23 +8,23 @@ Copy each **Q** from `STUDENT_BUILD_GUIDE.md` and answer in 3–8 sentences. Dat
 
 **Question:** Who owns which track (Sepsis-SAGE vs CardioGuard) and who owns HITL / evaluation / the comparison paper? Write names.
 
-**Suha's Answer - November 8, 2026**
+**Response - November 8, 2026**
 
-Starting week 6, we work in parallel on the repositories we get every week, so we have not assigned a task to each of us. 
+Starting in Week 6, development proceeded in parallel across the weekly repositories, without formally assigning individual tasks. 
 
-I prepared the paper's template with the references, I also prepared a small summary of most of the papers I added to the references so we can use it when we write the literature review. 
-I also downloaded the Mimic-IV data and made sure the team had it. 
-In my individual implementation of the project using the repo's, I worked on both tracks, including the baseline models, PostgreSQL integration, agent evaluation, and Week 11 HITL dashboard. I also completed the enterprise versus open-source comparison memo. 
-The final group responsibilities for the paper writing and the slides should be discussed in Week 12 weekend. 
+The paper template, references, and short summaries of most referenced papers were prepared to support the literature review. 
+The MIMIC-IV data were also downloaded and made available to the team. 
+The individual repository implementation covered both tracks, including baseline models, PostgreSQL integration, agent evaluation, and the Week 11 HITL dashboard. The enterprise versus open-source comparison memo was also completed. 
+At the time of this entry, final group responsibilities for the paper and slides remained to be discussed. 
 
 ### Q0.2
 
 **Question:** What does “complete” mean on the Week 14 checklist in the syllabus? List the artifacts a grader must find without opening Canvas.
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
-Although I am writing this in Week 12 , Based on the project guide, a complete submission should contain the working CDSS implementation, data preparation and model training code, agent orchestration, evaluation results, and supporting documentation. The repository should also include the comparison paper covering both Sepsis-SAGE and CardioGuard ( still not ready), the presentation slides ( still not ready), an 8–10-minute presentation video ( still not ready), and the enterprise versus open-source memo. The notebooks, configuration files, tests, figures, and challenge log. 
-I will make sure restricted MIMIC-IV patient-level data and credentials must remain outside GitHub.
+Based on the project guide, a complete submission should contain the working CDSS implementation, data preparation and model training code, agent orchestration, evaluation results, and supporting documentation. The repository should also include the comparison paper covering both Sepsis-SAGE and CardioGuard (not yet completed at the time of this entry), the presentation slides (not yet completed at the time of this entry), an 8–10-minute presentation video (not yet completed at the time of this entry), and the enterprise versus open-source memo. The submission should also contain notebooks, configuration files, tests, figures, and the challenge log. 
+Restricted MIMIC-IV patient-level data and credentials must remain outside GitHub.
 
 ## Segment 1 - Environment and Tools
 
@@ -32,7 +32,7 @@ I will make sure restricted MIMIC-IV patient-level data and credentials must rem
 
 **Question:** Why do clinical cutoffs live in YAML instead of in `escalation.py`?
 
-**Suha's Answer - November 16, 2026**
+**Response - November 16, 2026**
 
 We keep the clinical cutoffs in `config/config.yaml` because it allows us to adjust the escalation rules without changing the Python code of the agents. For example, Sepsis-SAGE has different requirements for vital-sign and laboratory freshness compared with CardioGuard, which focuses on longer-term cardiovascular risk. Keeping these values in YAML also makes the configuration easier to review, document, and reproduce during testing. The Escalation Agent reads these rules and applies them consistently rather than having the values hard-coded inside `escalation.py`.
 
@@ -40,17 +40,17 @@ We keep the clinical cutoffs in `config/config.yaml` because it allows us to adj
 
 **Question:** If `python3` reports 3.7, what breaks, and what command do you use instead?
 
-**Suha's Answer - November 08, 2026**
+**Response - November 08, 2026**
 
-Our project requires Python 3.9 or newer, so using Python 3.7 could cause compatibility problems with some of the packages and Python features used in the project. In my implementation, I use Python 3.9.13 in a virtual environment on the provided Windows 11 virtual machine. Instead of relying on the system's default Python version, I run the scripts through the virtual environment using `.\.venv\Scripts\python.exe` as instructed in week 6. This ensures that the project uses the correct Python version and installed dependencies.
+Our project requires Python 3.9 or newer, so using Python 3.7 could cause compatibility problems with some of the packages and Python features used in the project. The implementation uses Python 3.9.13 in a virtual environment on the provided Windows 11 virtual machine. Instead of relying on the system's default Python version, the scripts run through the virtual environment using `.\.venv\Scripts\python.exe` as instructed in week 6. This ensures that the project uses the correct Python version and installed dependencies.
 
 ### Q1.3
 
 **Question:** What happens if `LLM_PROVIDER=openai` but no key is set? What *should* happen in a teaching prototype?
 
-**Suha's Answer - November 15, 2026**
+**Response - November 15, 2026**
 
-If the LLM provider is configured as OpenAI but no API key is available, the system cannot authenticate its requests to the OpenAI API. In our teaching prototype, I believe the system should handle this situation safely rather than crash or generate an unexplained result. It should either fall back to the mock LLM, if that fallback is supported, or clearly report that the selected provider is unavailable. Our project already uses a mock LLM to generate explanations, so we can demonstrate the agent workflow without requiring a live API key. Regardless of which LLM is available, the clinical escalation decisions should remain controlled by the Escalation Agent rather than by the LLM.
+If the LLM provider is configured as OpenAI but no API key is available, the system cannot authenticate its requests to the OpenAI API. In our teaching prototype, the system should handle this situation safely rather than crash or generate an unexplained result. It should either fall back to the mock LLM, if that fallback is supported, or clearly report that the selected provider is unavailable. Our project already uses a mock LLM to generate explanations, so we can demonstrate the agent workflow without requiring a live API key. Regardless of which LLM is available, the clinical escalation decisions should remain controlled by the Escalation Agent rather than by the LLM.
 
 ## Segment 2 - Getting Data and Proving Provenance
 
@@ -58,7 +58,7 @@ If the LLM provider is configured as OpenAI but no API key is available, the sys
 
 **Question:** Which columns are *identity / provenance* fields, and which agent must read them **before** any imputation?
 
-**Suha's Answer - November 8, 2026**
+**Response - November 8, 2026**
 
 According to our `canonical_schema.md`, the identity and provenance fields are `patient_id`, `hospital_id`, `source`, and `track`. These fields help identify the patient, where the data came from, and whether the record belongs to Sepsis-SAGE or CardioGuard.
 
@@ -68,9 +68,9 @@ The Data Verification Agent should read these fields before preprocessing or imp
 
 **Question:** UCI Cleveland Heart and Pima Diabetes: are they training rows, or calibration for the generator? What would leakage look like if you mixed them incorrectly?
 
-**Suha's Answer - November 12, 2026**
+**Response - November 12, 2026**
 
-In our project, the UCI Cleveland Heart dataset is used to help understand the distributions of some cardiovascular features and to shape our synthetic CardioGuard data. We do not directly use its patient rows as our model's training population. The Pima Diabetes dataset is another possible reference, but I do not recall using it to generate our Week 6 training cohort.
+In our project, the UCI Cleveland Heart dataset is used to help understand the distributions of some cardiovascular features and to shape our synthetic CardioGuard data. We do not directly use its patient rows as our model's training population. The Pima Diabetes dataset is another possible reference, but its use in generating the Week 6 training cohort was not confirmed.
 
 Using these datasets incorrectly could introduce leakage or create misleading labels. For example, the Cleveland dataset's heart disease outcome is not the same as a 10-year ASCVD event. If we treated those outcomes as interchangeable, our model could learn from an incorrectly defined target. We should also avoid using information from the evaluation data when adjusting the synthetic generator or training the model.
 
@@ -78,9 +78,9 @@ Using these datasets incorrectly could introduce leakage or create misleading la
 
 **Question:** Hospital_B has 12% missingness by design. If your Verification fail rate is 0%, what probably went wrong?
 
-**Suha's Answer - November 15, 2026**
+**Response - November 15, 2026**
 
-If Hospital_B was designed to contain approximately 12% missing data but the Verification Agent reports no failures, I would first check whether missing values were imputed before verification. If preprocessing fills all missing values first, the Verification Agent may incorrectly consider the patient records complete.
+If Hospital_B was designed to contain approximately 12% missing data but the Verification Agent reports no failures, the first check should determine whether missing values were imputed before verification. If preprocessing fills all missing values first, the Verification Agent may incorrectly consider the patient records complete.
 
 Another possibility is that the verification rules are not checking the correct fields or the missingness was introduced into a different dataset than the one being evaluated. We should examine the original records and confirm that verification happens before imputation.
 
@@ -90,7 +90,7 @@ In our Week 10 evaluation, we observed verification failures, which supports tha
 
 **Question:** What does the MIMIC-IV DUA forbid you from posting on GitHub, and how will a grader still reproduce your N?
 
-**Suha's Answer - November 8, 2026**
+**Response - November 8, 2026**
 
 The MIMIC-IV Data Use Agreement restricts redistribution of the credentialed patient-level dataset. Therefore, we should not upload the original MIMIC-IV CSV files, database dumps, or extracted patient records to a public GitHub repository. We should also keep database passwords and other credentials outside the repository.
 
@@ -103,7 +103,7 @@ To make our work reproducible, we can provide the SQL queries, Python scripts, d
 
 **Question:** A row is missing lactate. You impute 1.0 first, then verify. What false story does Verification tell? What does Escalation fail to do?
 
-**Suha's Answer - November 14, 2026**
+**Response - November 14, 2026**
 
 If we replace a missing lactate measurement with 1.0 before verification, the Verification Agent may incorrectly report that the patient has a complete laboratory record. This hides the fact that the original lactate value was unavailable.
 
@@ -115,9 +115,9 @@ That is why our pipeline runs Data Verification before Preprocessing. We want th
 
 **Question:** Should an incomplete case be **dropped** or **continued** so Escalation can route it to a human? Why?
 
-**Suha's Answer - November 14, 2026**
+**Response - November 14, 2026**
 
-I believe incomplete cases should generally continue through the agent pipeline while keeping the verification failure recorded. If we drop every patient with missing information, we may exclude patients who actually need clinical attention.
+Incomplete cases should generally continue through the agent pipeline while keeping the verification failure recorded. If we drop every patient with missing information, we may exclude patients who actually need clinical attention.
 
 Our Escalation Agent can use verification results to determine whether the patient should be sent for human review. The system can still produce a risk assessment when appropriate, but the clinician should know that some information was missing or outdated.
 
@@ -127,7 +127,7 @@ This is especially important for Sepsis-SAGE because missing laboratory measurem
 
 **Question:** Compute qSOFA by hand: RR 24, SBP 95, `gcs_altered=1`. What score do you expect? Write a unit test **before** you code the function.
 
-**Suha's Answer - November 9, 2026**
+**Response - November 9, 2026**
 
 The qSOFA score is calculated using three criteria: respiratory rate of at least 22 breaths/minute, systolic blood pressure of 100 mmHg or lower, and altered mental status. Each criterion contributes one point.
 
@@ -155,24 +155,24 @@ This assumes `qsofa_points()` accepts a patient dictionary. The function signatu
 
 **Question:** If sepsis AUROC is 1.00 on synthetic data, is that success or leakage / separable labels? What did you change?
 
-**Suha's Answer - November 9, 2026**
+**Response - November 9, 2026**
 
-An AUROC of 1.00 on synthetic data would make me investigate whether the model is simply learning the rule used to create the outcome labels. If the sepsis indicator is generated directly from variables such as lactate, respiratory rate, and blood pressure, and those same variables are used as model features, the prediction task may become artificially easy.
+An AUROC of 1.00 on synthetic data would require investigating whether the model is simply learning the rule used to create the outcome labels. If the sepsis indicator is generated directly from variables such as lactate, respiratory rate, and blood pressure, and those same variables are used as model features, the prediction task may become artificially easy.
 
-Our synthetic generator includes randomness in the labels, which reduces the likelihood of perfect separation. In my Week 6 execution, the Sepsis-SAGE XGBoost model achieved an AUROC of 0.606 rather than 1.00.
+Our synthetic generator includes randomness in the labels, which reduces the likelihood of perfect separation. In the Week 6 execution, the Sepsis-SAGE XGBoost model achieved an AUROC of 0.606 rather than 1.00.
 
-I would not interpret that result as clinical validation because the labels are still synthetic. We need independently defined Sepsis-3 outcomes from real clinical data to evaluate clinical performance. 
-According to our conversation before, we might generate a full clinical cohort from MIMIC-IV and its derived tables later and try the Sepsis-SAGE implementation on it to clinically evaluate the model for that institution we had the data from.
+That result should not be interpreted as clinical validation because the labels are still synthetic. We need independently defined Sepsis-3 outcomes from real clinical data to evaluate clinical performance. 
+Future evaluation could use a full clinical cohort derived from MIMIC-IV and its derived tables to assess Sepsis-SAGE on real retrospective data from the contributing institution.
 
 ### Q4.2
 
 **Question:** After inclusion criteria, what is your full MIMIC-IV N? Why is a single-center EHR still not a multi-site prospective validation?
 
-**Suha's Answer - November 10, 2026**
+**Response - November 10, 2026**
 
-I successfully loaded the full MIMIC-IV 3.1 dataset into PostgreSQL. My database contains 364,627 patients and 94,458 ICU stays. However, these are database inventory counts, not the final number of patients eligible for Sepsis-SAGE model evaluation.
+The full MIMIC-IV 3.1 dataset was loaded into PostgreSQL. The database contains 364,627 patients and 94,458 ICU stays. However, these are database inventory counts, not the final number of patients eligible for Sepsis-SAGE model evaluation.
 
-In my earlier MIMIC-IV demo notebook, I created a cohort containing 140 adult ICU stays, with 10 cases positive according to ICD-10-based sepsis indicator. I have not yet constructed the final model-ready cohort using the full MIMIC-IV database and independently defined Sepsis-3 outcomes.
+An earlier MIMIC-IV demo notebook created a cohort containing 140 adult ICU stays, with 10 cases positive according to ICD-10-based sepsis indicator. The final model-ready cohort has not yet been constructed using the full MIMIC-IV database and independently defined Sepsis-3 outcomes.
 
 Even after creating that cohort, MIMIC-IV would still represent data from a single healthcare institution. Testing on historical records from one institution cannot establish that the model will perform reliably across different hospitals or in prospective clinical practice.
 
@@ -180,7 +180,7 @@ Even after creating that cohort, MIMIC-IV would still represent data from a sing
 
 **Question:** PCE was derived for Black and White adults. What does your code do for other race values, and what caveat do you print?
 
-**Suha's Answer - November 10, 2026**
+**Response - November 10, 2026**
 
 Our CardioGuard implementation uses the Pooled Cohort Equations through the pce_risk() function in src/models/pce.py. The function includes separate equations for Black and White men and women, based on the published ACC/AHA coefficients.
 
@@ -194,7 +194,7 @@ The function returns the calculated probability, the equation used, and the cave
 
 **Question:** List one alternative algorithm you considered and why you rejected it (syllabus: alternatives discussed).
 
-**Suha's Answer - November 10, 2026**
+**Response - November 10, 2026**
 
 We considered Logistic Regression as an alternative to the primary machine learning models. During Week 6, we evaluated Logistic Regression alongside XGBoost for Sepsis-SAGE and Random Forest for CardioGuard.
 
@@ -209,7 +209,7 @@ We kept the primary model choices defined in the project configuration to mainta
 
 **Question:** Draw (or paste) the state keys after a full pass. Which key is written by Escalation, and which field must stay `False`?
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
 Our implemented Week 11 pipeline passes a shared state dictionary through five sequential agents. The main state sections used in the current implementation are:
 
@@ -240,21 +240,21 @@ The `auto_acted` field must always remain `False` because our system is designed
 
 **Question:** CardioGuard: when ML probability and PCE disagree by a large amount, what should the clinician see in the GUI?
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
 When the Random Forest prediction and PCE estimate disagree significantly, the clinician should be able to see both risk estimates and a clear explanation that the two methods produced different results.
 
 The system should not automatically choose one prediction as correct. Instead, the Escalation Agent can identify the disagreement and route the case for human review.
 
-I believe the interface should also show any missing information or verification problems so the clinician can understand the context before making a decision.
+The interface should also show any missing information or verification problems so the clinician can understand the context before making a decision.
 
-I tried the interface output when we have a missing lactate, will try to check how its behavior can be with other cases. 
+The interface was examined using a missing-lactate case; behavior on additional cases remained to be checked. 
 
 ### Q5.3
 
 **Question:** Name one agent behavior that is **different** on the acute track vs the chronic track (freshness window, comparator, or med safety). Name one behavior that must stay **identical**.
 
-**Suha's Answer - November 11, 2026**
+**Response - November 11, 2026**
 
 One major difference is the freshness requirement. Sepsis-SAGE works with acute ICU measurements, so our configuration requires vital signs within 4 hours and laboratory measurements within 24 hours. CardioGuard focuses on long-term cardiovascular risk, so its verification rules allow a much longer visit window of 365 days.
 
@@ -266,9 +266,9 @@ However, both tracks should follow the same safety principles. Data Verification
 
 **Question:** Write a failing test first: null lactate + WBC, labs 72 h old → `verification.ok is False` and `escalation.route == "human_review"`.
 
-**Suha's Answer - November 11, 2026**
+**Response - November 11, 2026**
 
-For this scenario, I expect the Data Verification Agent to fail because both lactate and WBC are missing, and the laboratory information is 72 hours old. This exceeds the 24-hour freshness limit configured for Sepsis-SAGE.
+For this scenario, the Data Verification Agent is expected to fail because both lactate and WBC are missing, and the laboratory information is 72 hours old. This exceeds the 24-hour freshness limit configured for Sepsis-SAGE.
 
 The Escalation Agent should then route the patient to `human_review`, even if the model can still generate a probability after preprocessing.
 
@@ -289,7 +289,7 @@ These assertions describe the required outcome. They still need to be placed in 
 
 **Question:** Why is the JSONL audit row the source of truth when a live LLM can hallucinate?
 
-**Suha's Answer - November 18, 2026**
+**Response - November 18, 2026**
 
 The JSONL audit record is the source of truth because it stores structured information about what the system actually did, including verification results, model predictions, escalation decisions, and clinician actions.
 
@@ -301,25 +301,25 @@ In our implementation, the LLM is responsible for explanations, while the actual
 
 **Question:** What is the difference between “explanation for the log” and “chat with a clinician”? Which module owns each?
 
-**Suha's Answer - November 12, 2026**
+**Response - November 12, 2026**
 
 An explanation for the log is a summary of the decision already made by the agent pipeline. It should describe the model result, verification status, escalation route, and reasons without changing those decisions.
 
 Chat with a clinician is different because it involves an interactive conversation where the clinician may ask follow-up questions about the case.
 
-According to our architecture, the Explanation/Audit Agent is responsible for creating the explanation and recording the decision. The `src/agents/conversation.py` module is intended to support clinician conversations. However, our Week 11 implementation mainly demonstrates the explanation and HITL workflow; I do not remember verifying full multi-turn clinician chat.
+According to our architecture, the Explanation/Audit Agent is responsible for creating the explanation and recording the decision. The `src/agents/conversation.py` module is intended to support clinician conversations. However, our Week 11 implementation mainly demonstrates the explanation and HITL workflow; full multi-turn clinician chat was not verified.
 
 ### Q6.3
 
 **Question:** Measure something: empty-key fallback rate, or whether the mock output contains the route string. What number will you report?
 
-**Suha's Answer - November 18, 2026**
+**Response - November 18, 2026**
 
-I would measure whether the mock LLM explanation correctly includes the escalation route selected by the system. It is important because the explanation should reflect the structured agent decision rather than introduce a different recommendation.
+One useful measure is whether the mock LLM explanation correctly includes the escalation route selected by the system. It is important because the explanation should reflect the structured agent decision rather than introduce a different recommendation.
 
-For each test case, I would compare the route stored in `state["escalation"]["route"]` with the text produced by the mock LLM. The result could be reported as the percentage of cases where the route is correctly represented.
+For each test case, the evaluation would compare the route stored in `state["escalation"]["route"]` with the text produced by the mock LLM. The result could be reported as the percentage of cases where the route is correctly represented.
 
-We have successfully run seven Week 11 teaching cases, but I have not separately calculated this explanation-consistency percentage. Therefore, I would not be able to report a numerical success rate.
+We have successfully run seven Week 11 teaching cases, but the explanation-consistency percentage has not been calculated separately. Therefore, no numerical success rate can be reported.
 
 
 ## Segment 7 - Automate Alerts and the Clinician GUI
@@ -328,7 +328,7 @@ We have successfully run seven Week 11 teaching cases, but I have not separately
 
 **Question:** List every condition that must open the human-review queue (track-specific + shared).
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
 Our system routes patients to human review when the available information is incomplete, outdated, or when the risk assessment meets the configured escalation criteria.
 
@@ -342,13 +342,13 @@ Shared safety concerns include unavailable model results and failures that preve
 
 **Question:** If the clinician chooses **Modify**, what fields are they allowed to change, and what must remain immutable in the audit?
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
 In our Week 11 Gradio dashboard, the clinician can choose Modify and provide notes or suggested changes to the recommendation.
 
 The allowed modification fields include `risk_band_note`, `discussion_points`, and `request_additional_labs_note`. These fields allow the clinician to add explanations or request additional information without directly changing the original clinical measurements.
 
-I tested the Modify action using a Sepsis-SAGE teaching case with missing lactate and requested a repeat lactate measurement. The audit record stored the modification along with the original patient information.
+The Modify action was tested using a Sepsis-SAGE teaching case with missing lactate, with a request for a repeat lactate measurement. The audit record stored the modification along with the original patient information.
 
 The patient's original vital signs and laboratory values must remain unchanged in the audit, and the action must not place orders or write information back to an EHR.
 
@@ -356,9 +356,9 @@ The patient's original vital signs and laboratory values must remain unchanged i
 
 **Question:** Screenshot one Approve, one Modify, and one Deny. Put paths in `docs/results/`.
 
-**Suha's Answer - November 18, 2026**
+**Response - November 18, 2026**
 
-I tested the three clinician actions (Approve, Modify, and Deny) using our Week 11 Gradio HITL dashboard. I used the TEACH_S_MISSING_LACTATE teaching case to test all three actions. For Modify, I requested a repeat lactate measurement, while for Deny, I included a note requesting further clinical assessment.
+The three clinician actions (Approve, Modify, and Deny) were tested using the Week 11 Gradio HITL dashboard and the TEACH_S_MISSING_LACTATE teaching case. The Modify action requested a repeat lactate measurement; the Deny action included a note requesting further clinical assessment.
 
 All three actions were successfully recorded in artifacts/logs/decision_audit.jsonl as clinician_override events. The system maintained auto_acted=false and ehr_write=false, confirming that the actions did not automatically perform clinical interventions or modify the EHR.
 
@@ -374,19 +374,19 @@ Deny: docs/results/Deny_Action.png
 
 **Question:** Why would a *higher* human-review rate on Hospital_B be a feature, not a bug?
 
-**Suha's Answer - November 15, 2026**
+**Response - November 15, 2026**
 
 Hospital_B has a higher designed missingness rate than some of the other synthetic hospitals. Therefore, it is reasonable for the Data Verification Agent to identify more incomplete records and for the Escalation Agent to send more cases for human review.
 
 This could be considered a useful safety behavior because the system is recognizing uncertainty instead of treating missing measurements as normal values.
 
-I do not think that a higher review rate automatically means that the system is clinically better. We would still need to examine whether the alerts are appropriate and whether they create an unnecessary workload for clinicians.
+A higher review rate does not automatically mean that the system is clinically better. We would still need to examine whether the alerts are appropriate and whether they create an unnecessary workload for clinicians.
 
 ### Q8.2
 
 **Question:** What claim are you **not** allowed to make (“agents beat XGBoost on AUROC”)? What claim can you make instead?
 
-**Suha's Answer - November 13, 2026**
+**Response - November 13, 2026**
 
 We cannot claim that adding agents improved the model's AUROC because our Week 10 evaluation used the same saved models for direct predictions and agent-based predictions.
 
@@ -400,7 +400,7 @@ These capabilities should be evaluated using their own measures rather than pres
 
 **Question:** Obermeyer 2019: how could missing labs proxy **access** rather than illness in your synthetic hospitals?
 
-**Suha's Answer - November 18, 2026**
+**Response - November 18, 2026**
 
 Missing laboratory measurements do not always indicate that a patient is healthier or less seriously ill. They may reflect differences in healthcare resources, clinical workflows, testing practices, or access to care.
 
@@ -417,19 +417,19 @@ That is why we should examine missingness across hospitals and avoid assuming th
 
 **Question:** Gap sentence: what do Collaço / Kolbinger / Liu *not* show that your two-track verify → escalate → record comparison shows?
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
-To be answered in week 13, I still need to re-read these two papers  to answer this question.
+Pending as of Week 13; the referenced papers require further review before this question can be answered.
 
 ### Q9.2
 
 **Question:** Name three enterprise platforms and one open-source counterpart. Which axis (cost, BAA, lock-in, FHIR) matters most for a hospital that will not deploy *this* prototype?
 
-**Suha's Answer - November 17, 2026**
+**Response - November 17, 2026**
 
 Three enterprise platforms we considered in week 11 are Microsoft Copilot Studio/Azure AI Foundry, AWS Bedrock Agents, and Google Vertex AI Agent Builder. Our open-source counterpart is the Python-based AgentPipeline used in our CDSS project, with Gradio for the clinician interface.
 
-For a hospital evaluating a future clinical system, I believe HIPAA/BAA requirements and EHR/FHIR integration would be more important initial considerations than software licensing costs alone. The hospital must be able to handle clinical information securely and exchange data with its existing systems.
+For a hospital evaluating a future clinical system, HIPAA/BAA requirements and EHR/FHIR integration would be more important initial considerations than software licensing costs alone. The hospital must be able to handle clinical information securely and exchange data with its existing systems.
 
 Our current prototype does not have production EHR integration or established hospital-level security controls. Even if we moved to an enterprise platform, that would not automatically make the system clinically validated or ready for deployment. We would still need to evaluate the models on real clinical data, verify the complete workflow, and establish the necessary safety and governance requirements.
 
@@ -448,7 +448,7 @@ Answers below use the seed-42 synthetic reference run. If you retrain, rewrite t
 
 **Question:** If `sepsis_flag` is derived from lactate, SBP, and respiratory rate, and those same fields are model features, what part of the AUROC is the model rediscovering the labeling rule? What will you change, or what limitation sentence will you print?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 6 execution, the Sepsis-SAGE XGBoost model achieved an AUROC of 0.606, while Logistic Regression achieved 0.522. The synthetic sepsis labels were generated using some of the same clinical variables included as model inputs, such as lactate, respiratory rate, systolic blood pressure, white blood cell count, and comorbidities. This creates shared information between the features and outcomes, which may make model performance appear better than it would on independently labeled clinical data.
 
@@ -463,7 +463,7 @@ Although randomness in the label generation prevents perfect separation, it does
 
 **Question:** qSOFA ≥ 2 is a rule. XGBoost outputs a probability. What probability will you call “positive,” where is that number stored, and why was it chosen before you saw the test AUROC?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 6 evaluation, we used the predefined thresholds in `config.yaml` rather than adjusting them based on the test results. For Sepsis-SAGE, the model's high-risk threshold was 0.35, while qSOFA used a score of 2 or higher. For CardioGuard, the random forest classification threshold was 0.50, while PCE used 0.075 (7.5%) as the risk threshold.
 
@@ -481,7 +481,7 @@ These results show why we should report AUROC together with sensitivity and spec
 
 **Question:** Hospital_B is specified at about 12% missingness. If you median-impute and then count missing labs, what completeness rate will you publish, and which later agent loses the ability to send that row to a human?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 Data verification should take place before preprocessing because we need to identify missing or outdated clinical measurements before they are modified. If missing values are imputed first, the Data Verification Agent may consider the patient record complete, even though some measurements were originally missing.
 
@@ -499,7 +499,7 @@ This demonstrates why the order of the agents matters. Imputation helps the mode
 
 **Question:** The proposal named Synthea and did not name UCI. If UCI means are copied into the generator and the same UCI rows are appended as training examples, which reported metric stops being trustworthy?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CardioGuard project, we used the UCI Cleveland Heart Disease dataset as a reference for generating synthetic patient data, particularly for variables such as age, sex, blood pressure, and cholesterol. We used the statistical characteristics of the dataset to make our synthetic population more realistic, rather than directly including the Cleveland patient records in the training dataset.
 
@@ -514,7 +514,7 @@ Our Week 6 CardioGuard random forest achieved an AUROC of 0.538 and a Brier scor
 
 **Question:** Which of the five agent-level outcomes can improve while hold-out AUROC stays flat? What sentence will you not write in the final paper if that is the result?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CDSS project, the agents may improve several outcomes without necessarily improving the AUROC of the prediction models. These include the accuracy of detecting incomplete patient records, appropriate escalation to human review, time-to-recommendation, agreement with clinical rules, and audit-record completeness.
 
@@ -528,11 +528,11 @@ Therefore, we should not claim in our final paper that the agentic system improv
 
 **Question:** For a race value outside the Black/White derivation samples, does CardioGuard treat `pce_risk`’s caveat as a reason for human review, or only as a footnote under the score?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CardioGuard project, the Pooled Cohort Equations (PCE) are used as a clinical comparator for estimating 10-year ASCVD risk. However, the original equations were developed using Black and White populations, which means their estimates may not be equally applicable to patients from other racial groups.
 
-I believe this limitation should be more than just a footnote under the risk score. The system should clearly record the caveat and route the case for human review when the PCE estimate is being used to support a clinical decision. This would allow the clinician to consider the patient's individual risk factors and the limitations of the equation instead of relying only on the calculated probability.
+This limitation should be more than just a footnote under the risk score. The system should clearly record the caveat and route the case for human review when the PCE estimate is being used to support a clinical decision. This would allow the clinician to consider the patient's individual risk factors and the limitations of the equation instead of relying only on the calculated probability.
 
 Our Week 9 implementation already supports human review based on verification failures, elevated PCE risk, and disagreement between the PCE and random forest model. However, we still need to verify that the PCE population caveat is explicitly included in the escalation rules before claiming that this particular safeguard has been implemented.
 
@@ -542,7 +542,7 @@ Our Week 9 implementation already supports human review based on verification fa
 
 **Question:** The FDA draft guidance is about lifecycle management of AI-enabled software. Name one object in this repository that is already your change-control surface, and one hospital requirement a Colab prototype cannot meet.
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CDSS project, `config/config.yaml` is one of the main files we use to control changes in the system. It contains settings such as model selection, risk thresholds, data verification rules, and escalation policies. Keeping these settings in one configuration file makes it easier to track changes and maintain consistency between Sepsis-SAGE and CardioGuard. We also save the trained models as joblib files so that the agents can reuse the same models without retraining them during each execution.
 
@@ -556,7 +556,7 @@ Therefore, although we have started organizing our models and decision rules in 
 
 **Question:** Name one freshness rule that must differ between Sepsis-SAGE and CardioGuard, and one output field (`route`, audit keys, `auto_acted`) that must stay identical so the Week 14 comparison is fair.
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our project, Sepsis-SAGE and CardioGuard require different data freshness rules because they address acute and chronic conditions. For Sepsis-SAGE, the patient's condition can change rapidly, so our verification rules require vital signs to be no older than 4 hours and laboratory results no older than 24 hours. CardioGuard evaluates long-term ASCVD risk, so it can use a longer time window for clinical measurements, although outdated information should still be identified by the Data Verification Agent.
 
@@ -572,7 +572,7 @@ In our Week 9 implementation, both tracks used the same five-agent pipeline and 
 
 **Question:** Why can MIMIC-IV demo N ≈ 100 sit in SQLite and still *not* be the model’s external test set?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 6 implementation, we used the MIMIC-IV demo dataset along with synthetic patient records to build and test the initial machine learning pipeline. Although the demo contained approximately 100 patients and could be stored in our local SQLite database, this does not automatically make it an external test dataset.
 
@@ -585,7 +585,7 @@ Later, in Week 7, we loaded the full MIMIC-IV dataset into PostgreSQL to support
 
 **Question (in other words):** If Hospital_B has missing lactate measurements, why is median imputation not enough to consider those records complete, and how should the CDSS handle this missing information?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our project, missing lactate values are important because lactate can provide useful information when evaluating a patient's condition and possible sepsis risk. During preprocessing, the model can use median imputation to handle missing values and still generate a prediction. However, the imputed value is only an estimate and does not mean the patient's lactate was actually measured.
 
@@ -598,7 +598,7 @@ Therefore, we should record missing measurements and preserve their status even 
 
 **Question (in other words):** Why do we keep XGBoost and Random Forest as our primary models even when another algorithm achieves better evaluation results?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 6 implementation, we selected XGBoost as the primary model for Sepsis-SAGE and Random Forest for CardioGuard, as specified in `config.yaml`. We also evaluated other models, including logistic regression, to compare their performance.
 
@@ -612,7 +612,7 @@ Therefore, we kept the predefined primary models to maintain consistency across 
 
 **Question in other words:** How does CardioGuard calculate the PCE risk, and why should it be evaluated separately from the random forest model?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CardioGuard project, the Pooled Cohort Equations (PCE) are used as a clinical comparator to estimate a patient's 10-year risk of developing ASCVD. The calculation uses several patient characteristics, including age, sex, race, total cholesterol, HDL cholesterol, systolic blood pressure, blood pressure treatment, diabetes, and smoking status.
 
@@ -632,7 +632,7 @@ Answers match `docs/weeks/Week_7_Working_Session.md`. Postgres counts stay blank
 **Rationale.** Week 6 used SQLite because the credentialed server was not in the lab yet. That reason is gone. `data.use_mimic_demo` is false so a missing server fails instead of silently training on the demo.
 
 **Question: Why PostgreSQL Instead of SQLite?**
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In Week 6, we used SQLite for the initial model development because we were working with smaller datasets. However, in Week 7, we moved to PostgreSQL to support the full MIMIC-IV 3.1 database and keep both clinical tracks in one database system.
 
@@ -649,7 +649,7 @@ Although SQLite can handle relatively large datasets, PostgreSQL is more suitabl
 
 **Question: Why the Sepsis-SAGE and CardioGuard populations are stored in separate database objects, even though both use the same PostgreSQL database.**
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 Although Sepsis-SAGE and CardioGuard share the same PostgreSQL database, they represent two different patient populations and clinical applications. Sepsis-SAGE uses MIMIC-IV data from adult ICU patients to assess acute sepsis risk, while CardioGuard uses synthetic outpatient data to estimate long-term cardiovascular risk.
 
@@ -666,7 +666,7 @@ Keeping these populations in separate database objects prevents mixing ICU stays
 
 **Question: Why the original Cleveland Heart Disease patient records should not be inserted into cdss.patients.** 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 The Cleveland Heart Disease dataset focuses on the presence and severity of coronary artery disease, while our CardioGuard project aims to estimate the risk of future ASCVD events. These are different prediction outcomes, so directly inserting the Cleveland patient records into `cdss.patients` would mix two populations with different labels.
 
@@ -683,7 +683,7 @@ Using the original Cleveland records for training or evaluation after using thei
 **Rationale.** `.gitignore` excludes `.env` and `*.csv`. It cannot stop someone from committing a dump they created by hand. The code in git is the public artifact. The database stays on the machine that signed the DUA.
 
 **Question:  What information must stay out of the public GitHub repository?**
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CDSS project, we need to make sure that sensitive information and restricted data are not uploaded to the public GitHub repository. Three important things that should remain outside GitHub are the PostgreSQL password stored in `.env`, the MIMIC-IV patient data or database exports, and any generated files containing patient-level MIMIC information.
 
@@ -698,7 +698,7 @@ The project code and non-sensitive configuration settings can be shared, but acc
 
 **Question:** What breaks if preprocessing runs before data verification, even when AUROC is unchanged?
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CDSS project, Data Verification must run before Preprocessing because it checks whether the original patient data is complete and recent enough to be trusted. If preprocessing runs first, missing values may be filled through imputation, making incomplete records appear complete. As a result, the Data Verification Agent could miss important data quality problems and fail to route patients for human review when needed.
 
@@ -711,7 +711,7 @@ Even if changing the order does not affect AUROC, it can affect the safety and r
 
 **Question:** Name one thing a Bedrock or Vertex agent would not remove from this project: the DUA, the audit JSON, or the clinician’s approve / modify / deny step.
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 Using an enterprise platform such as Amazon Bedrock or Google Vertex AI would not eliminate the need for a Data Use Agreement (DUA), audit records, or clinician oversight. These requirements are related to data protection, accountability, and patient safety, regardless of which platform is used to implement the agents.
 
@@ -732,7 +732,7 @@ Reference answers after `python scripts/week8_run.py`. Replace them with the sen
 
 **Question: Why a model can produce a probability even when Data Verification fails because lactate is missing** 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 8 implementation, the Data Verification Agent checks the original patient record before any missing values are filled. For the `TEACH_S_MISSING_LACTATE` patient, lactate was missing, so the verification result was `False`, and lactate was recorded as a missing feature.
 
@@ -748,7 +748,7 @@ This shows that obtaining a model prediction does not necessarily mean the patie
 **Question: Why the Risk Scoring Agent must load the trained Week 6 model rather than retrain it on the patient being evaluated.**
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our CDSS project, the Risk Scoring Agent uses the models that were already trained and evaluated in Week 6. These models are saved as `.joblib` files and loaded when a patient needs a risk prediction. The agent uses `predict_proba()` to calculate the probability without changing the trained model.
 
@@ -767,7 +767,7 @@ sample rows omit them on purpose, so verification fails.
 **Question: Which MIMIC-IV tables and identifiers would be needed to retrieve actual ICU vital signs and laboratory measurements for the three sample patients?**
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 8 implementation, we generated three adult ICU patient samples from MIMIC-IV 3.1 using the patient, ICU stay, and diagnosis tables. However, the sample-generation script intentionally left vital signs and laboratory measurements missing to test how the Data Verification Agent handles incomplete patient records.
 
@@ -783,7 +783,7 @@ Since we already loaded the full MIMIC-IV database into PostgreSQL, these measur
 **Question: What is the difference between a model-tool failure and a data-verification failure?**
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 8 implementation, a model-tool failure occurs when the Risk Scoring Agent cannot load or execute the trained model, such as when the `.joblib` file is missing. In this case, `tool_ok=False` and the probability is `None`, because the system should not generate a prediction when the model is unavailable.
 
@@ -805,7 +805,7 @@ Reference answers after `python scripts/week9_run.py`.
 **Question: Why TEACH_S_MISSING_LACTATE is routed to human review even though it has a model probability.** 
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 9 implementation, `TEACH_S_MISSING_LACTATE` received a model probability of approximately 0.608, but the Data Verification Agent still reported `verification.ok=False` because lactate was missing from the original patient record. Although the model pipeline could handle the missing value through imputation, this did not make the original clinical data complete.
 
@@ -821,7 +821,7 @@ This demonstrates why a model prediction alone is not enough to determine whethe
 **Question: Why the CardioGuard escalation decision considers both the PCE threshold of 0.075 and the random forest threshold of 0.50.**
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 9 implementation, CardioGuard uses two different risk assessments: the Pooled Cohort Equations (PCE) and the trained random forest model. The PCE uses a threshold of 0.075 (7.5%) for estimated 10-year ASCVD risk, while the random forest uses a classification threshold of 0.50. These thresholds serve different purposes, so we should not apply the same cutoff to both methods.
 
@@ -838,7 +838,7 @@ This comparison is important because the two methods can produce different risk 
 **Question: What constitutes a hallucination in the explanation, and why must the mock explanation never change the Escalation Agent's route?**
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 9 implementation, a hallucination occurs when the generated explanation contradicts the actual decision or includes information that the system did not produce. For example, if the Escalation Agent selects `human_review`, but the explanation says the patient should be observed, this would be considered a hallucination. Another example is claiming that treatment was automatically initiated when `auto_acted=False`, or reporting a model probability when the prediction tool failed.
 
@@ -855,7 +855,7 @@ In our Week 9 execution, all seven teaching cases had `hallucination=False`, and
 **Question: Why a task completion rate of 1.0 does not demonstrate improved AUROC**
 
 
-**Suha's Answer - November 3, 2026**
+**Response - November 3, 2026**
 
 In our Week 9 evaluation, we achieved a task completion rate of 1.0, meaning that all seven teaching cases successfully received an escalation route and an audit record. This shows that the five-agent pipeline executed the required steps, but it does not mean that the underlying prediction models became more accurate.
 
@@ -872,7 +872,7 @@ Since Week 9 reused the same trained models without retraining, the task complet
 
 **Question: Why did the direct model AUROC and agent AUROC remain identical in Week 10?**
 
-**Suha's Answer - November 7, 2026**
+**Response - November 7, 2026**
 
 In Week 10, we used the same saved models from Week 6 without fitting or retraining them. Both the direct evaluation and the Risk Scoring Agent used `predict_proba()` to generate probabilities, which resulted in identical predictions and AUROC values. Although the agents added data verification, escalation decisions, and audit records, they did not change the model predictions or improve the AUROC.
 
@@ -882,7 +882,7 @@ In Week 10, we used the same saved models from Week 6 without fitting or retrain
 
 **Question: Why was the human-review rate higher than the verification-failure rate in both tracks?
 
-**Suha's Answer - November 7, 2026**
+**Response - November 7, 2026**
 
 The human-review rate was higher than the verification-failure rate because the Escalation Agent can send patients to human review for several reasons other than failed data verification. For Sepsis-SAGE, these include high or ambiguous model risk and a qSOFA score of 2 or higher. For CardioGuard, they include high PCE risk and disagreement between the PCE and the random forest model. Therefore, patients can be routed to human review even when their data passes verification.
 
@@ -892,7 +892,7 @@ The human-review rate was higher than the verification-failure rate because the 
 
 **Question: Why can the lactate missingness rate for a hospital in the full synthetic cohort differ from the verification-failure rate for that hospital in the Week 10 hold-out?
 
-**Suha's Answer - November 7, 2026**
+**Response - November 7, 2026**
 
 The missingness rates can differ because the full synthetic dataset and the hold-out set contain different patients. For example, Hospital_A had about 3% missing lactate measurements in the full dataset, but none of its 35 hold-out patients had missing lactate. This happened because the patients with missing lactate were not included in the hold-out sample. Therefore, the missingness rate in the hold-out does not necessarily represent the missingness rate of the entire hospital dataset.
 
@@ -902,7 +902,7 @@ The missingness rates can differ because the full synthetic dataset and the hold
 
 **Question: Why should we be careful when interpreting the AUROC of a subgroup containing very few patients?
 
-**Suha's Answer - November 7, 2026**
+**Response - November 7, 2026**
 
 The subgroup AUROC is calculated based on a very small number of patients. For example, the CardioGuard 75+ age group has only 4 patients, with only one positive ASCVD outcome. A change in one patient's outcome or predicted risk could significantly affect the AUROC. Therefore, an AUROC based on only 4 patients is much less reliable than one calculated using a much larger dataset, and we should not use it to draw conclusions about model performance in this age group.
 
@@ -915,7 +915,7 @@ The subgroup AUROC is calculated based on a very small number of patients. For e
 
 Question: Why do Modify and Deny require a clinician note, while Approve can be recorded without one?
 
-Suha's Answer - November 15, 2026
+**Response - November 15, 2026**
 
 In our Week 11 implementation, we require a clinician note for Modify and Deny because these actions either change or reject the recommendation provided by the system. Recording the reason helps us understand why the clinician made that decision and provides documentation that can be reviewed later.
 
@@ -929,7 +929,7 @@ We tested this using TEACH_S_MISSING_LACTATE, where we selected Modify and added
 
 Question: What prevents the LLM from approving a recommendation or taking an automatic clinical action?
 
-Suha's Answer - November 15, 2026
+**Response - November 15, 2026**
 
 In our project, the LLM is responsible for generating a plain-language explanation of the recommendation, but it does not determine the escalation route or make clinical decisions. The Escalation Agent selects the route based on the rules defined in config.yaml, and the Gradio dashboard provides separate Approve, Modify, and Deny buttons for clinician actions.
 
@@ -943,7 +943,7 @@ In our Week 11 execution, all seven teaching cases had auto_acted=False. The aud
 
 Question: Why does the batch human-review rate not measure clinical accuracy?
 
-Suha's Answer - November 15, 2026
+**Response - November 15, 2026**
 
 The batch human-review rate measures how often the Escalation Agent sends a patient to human_review based on the configured verification and risk rules. It does not tell us whether the model's prediction is clinically correct or whether the patient actually needs treatment.
 
@@ -957,7 +957,7 @@ Since we used synthetic patient records and did not conduct a real clinician cha
 
 Question: Why is audit logging alone not enough to make this prototype ready for hospital deployment?
 
-Suha's Answer - November 15, 2026
+**Response - November 15, 2026**
 
 Audit logging is important because it allows us to track the system's recommendations, escalation reasons, and clinician actions. In Week 11, we verified that the Gradio dashboard could record a Modify action while preserving the original patient information and keeping auto_acted=False.
 
@@ -971,7 +971,7 @@ In addition, our current model evaluation is based on synthetic data rather than
 
 Question: What should the Week 12 order-ablation experiment demonstrate?
 
-Suha's Answer - November 15, 2026
+**Response - November 15, 2026**
 
 In Week 12, we will compare the official agent execution order, where Data Verification runs before Preprocessing, with a modified order where preprocessing and imputation happen before verification.
 
@@ -995,7 +995,7 @@ Across the 60 Sepsis-SAGE hold-out records, verification failures decreased from
 
 **Question:** Why does missing lactate become `verification.ok=True` under the swap while stale vitals do not?
 
-**Suha's Answer - November 22, 2026**
+**Response - November 22, 2026**
 
 In the swapped pipeline, missing numeric values are filled before the Data Verification Agent checks the patient record. For example, a missing lactate measurement is replaced with 1.0, so verification no longer recognizes that the original measurement was missing.
 
@@ -1007,7 +1007,7 @@ Our Week 12 results confirmed this behavior. For the missing-lactate teaching ca
 
 **Question:** Model alone returns a probability with no route. What Layer B behavior would you lose if you shipped only the joblib?
 
-**Suha's Answer - November 22, 2026**
+**Response - November 22, 2026**
 
 If we used only the trained ML model, the system would produce a risk probability without verifying whether the patient measurements were complete or recent enough. We would also lose the escalation rules that determine whether a patient needs human review.
 
@@ -1017,7 +1017,7 @@ The agentic pipeline adds data verification, escalation decisions, explanations,
 
 **Question:** Human-review rate falling under the swap is not "better AUROC." What is it measuring?
 
-**Suha's Answer - November 22, 2026**
+**Response - November 22, 2026**
 
 The human-review rate measures how often the Escalation Agent routes patients for human review. It reflects the system's verification and escalation behavior, not the predictive accuracy of the ML model.
 
@@ -1029,7 +1029,7 @@ Therefore, the decrease in human review does not indicate better performance. It
 
 **Question:** Name two citations that keep this prototype off a device-submission claim.
 
-**Suha's Answer - November 22, 2026**
+**Response - November 22, 2026**
 
 Cherecheș et al. (2026) discuss the gap between AI model performance and the validation needed for clinical deployment, including concerns about reliability and automation bias.
 
@@ -1041,8 +1041,8 @@ Our CDSS project remains a teaching prototype because we evaluated the workflow 
 
 **Question:** What does Week 13 still have to produce that Week 12 intentionally leaves as a draft?
 
-**Suha's Answer - November 22, 2026**
+**Response - November 22, 2026**
 
 In Week 13, we still need to prepare the final PowerPoint presentation, organize the README for reviewing the repository, complete the notebook documentation, and rehearse our presentation. Week 12 provided the ablation results, stress tests, and figures that we can use for these deliverables.
 
-I also wonder whether we will have enough time to implement and test the Treatment Agent, particularly for detecting dual drug blockade, such as the combination of lisinopril and losartan. Another part we have not completed is the Validation/QC Agent, which would allow us to evaluate and report an actual `qc_fail_rate` rather than leaving it as a placeholder. I think these would make our project more complete, but we may need to prioritize them against the remaining final deliverables.
+An outstanding question was whether sufficient time remained to implement and test the Treatment Agent, particularly for detecting dual drug blockade, such as the combination of lisinopril and losartan. The Validation/QC Agent also remained incomplete; its implementation would allow an actual `qc_fail_rate` to be evaluated and reported rather than leaving it as a placeholder. These additions would make the project more complete, but required prioritization against the remaining final deliverables.

@@ -1,9 +1,20 @@
-"""Physiologic ranges and legal probabilities.
+"""Validation and Quality Control Agent (proposed).
 
-Challenge: write a unit test for this agent before you implement run().
-See docs/guides/tools_and_architecture.md and STUDENT_BUILD_GUIDE.md Segment 5.
+This agent is part of the proposed eight-agent CDSS architecture.
+Its functionality has not been implemented, and it was not included
+in the five-agent workflow evaluated in this study.
+
+Future work will include implementing and evaluating this agent
+to check physiologic ranges, probability validity, and data quality.
+
+The intended functionality includes checking physiologic ranges
+and ensuring that predicted probabilities are within valid bounds.
+
+Implementation guidance:
+Write unit tests before implementing the run() method.
+See docs/guides/tools_and_architecture.md and
+STUDENT_BUILD_GUIDE.md (Segment 5).
 """
-
 from __future__ import annotations
 
 from typing import Any, Dict

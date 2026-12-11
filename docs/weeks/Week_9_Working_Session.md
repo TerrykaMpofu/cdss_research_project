@@ -146,7 +146,7 @@ The audit file for a real session is `artifacts/logs/decision_audit.jsonl` (giti
 
 ---
 
-## Challenge questions (Suha's Answers added to the Challenge log)
+## Challenge questions ( Answers added to the Challenge log)
 
 Answer in `docs/results/challenge_log.md`.
 

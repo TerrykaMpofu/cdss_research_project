@@ -1,11 +1,11 @@
 # Progress Report 1 — Week 7
 
-**Student:** Suha Khalil
+**Students:** Suha Khalil, Sandra Igboabuchukwu, Terence Mpofu
 **Course.** SAT5141, Fall 2026. Group 1 reference kit.
 **Projects.** Sepsis-SAGE (acute ICU) and CardioGuard (chronic ASCVD), one architecture.
 **Milestone.** Each student installs PostgreSQL on their own laptop, loads full MIMIC-IV, and adds the UCI-shaped CardioGuard cohort in schema `cdss` on that same local database. Design the agent layer. Do not execute agents. Do not retrain Layer A. There is no shared lab server.
 
-**Updated Milestone by Suha**: PostgreSQL was initially installed on a local laptop and subsequently configured on a remote Windows 11 virtual machine (VM). The full MIMIC-IV v3.1 dataset was successfully loaded, along with the UCI-shaped synthetic CardioGuard cohort in the cdss schema of the same PostgreSQL database. The eight-agent architecture was reviewed and verified through architecture tests. Agent execution and retraining of Layer A models are reserved for subsequent stages of the project. 
+**Updated Milestone**: PostgreSQL was initially installed on a local laptop and subsequently configured on a remote Windows 11 virtual machine (VM). The full MIMIC-IV v3.1 dataset was successfully loaded, along with the UCI-shaped synthetic CardioGuard cohort in the cdss schema of the same PostgreSQL database. The eight-agent architecture was reviewed and verified through architecture tests. Agent execution and retraining of Layer A models are reserved for subsequent stages of the project. 
 
 
 
@@ -15,21 +15,26 @@ This file is the filled reference for the design. Counts stay blank here because
 
 ## 1. What Week 6 left in place
 
-Layer A is a non-agentic baseline. The reference run (synthetic cohort, seed 42, N = 800 per track, stratified 75/25) is in `docs/results/metrics_tables.md`. Those numbers are **not** MIMIC-IV performance.
 
-| Track | Primary (YAML) | Hold-out AUROC on the reference draw | Comparator |
+Layer A represents the non-agentic machine learning baseline. In our implementation, both Sepsis-SAGE and CardioGuard were trained and evaluated using synthetic patient cohorts of 450 records per track, with a stratified 75/25 train-test split and random seed 42. The resulting holdout contained 113 cases per track. These results were obtained from synthetic data and do not represent clinical validation using MIMIC-IV.
+
+| Track | Primary model (YAML) | Holdout AUROC | Clinical comparator |
 |---|---|---|---|
-| Sepsis-SAGE | XGBoost | 0.655 (sensitivity 0.364, specificity 0.793) | qSOFA ≥ 2 (AUROC 0.587) |
-| CardioGuard | Random forest | 0.590 (sensitivity 0.000 at the 0.50 cut) | PCE ≥ 7.5% (AUROC 0.662) |
+| Sepsis-SAGE | XGBoost | 0.606 (sensitivity 0.371, specificity 0.769) | qSOFA ≥ 2 (AUROC 0.560) |
+| CardioGuard | Random Forest | 0.538 (sensitivity 0.000, specificity 0.988 at the 0.50 threshold) | PCE ≥ 7.5% (AUROC 0.514) |
 
-Logistic regression scored higher on that draw (sepsis 0.722, cardio 0.643). The primary names stay the YAML names. Cuts were not retuned on the test fold. CardioGuard sensitivity of 0 at 0.50 is the expected reading when predicted probabilities sat below 0.5.
+
+Logistic Regression was also evaluated as a baseline model. In our evaluation, it achieved an AUROC of 0.522 for Sepsis-SAGE and 0.496 for CardioGuard, compared with 0.606 for XGBoost and 0.538 for Random Forest, respectively. The primary models remained those specified in the YAML configuration, and the classification thresholds were not adjusted based on test-set performance. CardioGuard's sensitivity of 0 at the 0.50 threshold indicates that the Random Forest did not identify any positive cases at that operating point.
+
 
 Models on disk, after `python scripts/week6_run.py`:
 
 - `artifacts/models/sepsis_sage_primary.joblib`
 - `artifacts/models/cardioguard_primary.joblib`
 
-SHAP: sepsis hold-out row 134 (label 1, probability 0.781, qSOFA 0, lactate 2.55 contributing about +0.747 log-odds). Cardio row 28 (label 0, probability 0.466, PCE 0.198). Tree SHAP on XGBoost is log-odds, not percentage points.
+
+The original Week 6 reference run included two SHAP examples documented in `docs/results/SHAP.md`: Sepsis-SAGE holdout row 134 (probability 0.781, qSOFA 0) and CardioGuard holdout row 28 (probability 0.466, PCE 0.198). These examples describe the reference models and are separate from the SHAP explanations generated during our own evaluation.
+
 
 ---
 
@@ -48,7 +53,7 @@ Full MIMIC-IV is the Sepsis-SAGE source, in PostgreSQL, not the demo and not a s
 
 Headline counts are filled by the student after `python scripts/week7_postgres_inspect.py`. The reference kit does not invent them.
 
-**Suha's Numbers**
+**Database in Numbers**
 
 | Quantity | Your database (from the notebook) |
 |---|---:|

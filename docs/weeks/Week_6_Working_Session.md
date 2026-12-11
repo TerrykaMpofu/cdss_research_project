@@ -311,7 +311,7 @@ Copy live numbers into `docs/results/metrics_tables.md`. The table already in th
 
 ---
 
-## Challenge questions ( Suha's Answers added to the Challenge log)
+## Challenge questions ( Answers added to the Challenge log)
 
 **W6.1** Why can MIMIC-IV demo N ≈ 100 sit in SQLite and still *not* be the model’s external test set?
 

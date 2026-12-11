@@ -117,7 +117,7 @@ Notebook: `use_mimic_demo` is `False`, host is `localhost`, and the chart has bo
 
 ---
 
-## Challenge questions (Suha's Answers added to the Challenge log)
+## Challenge questions (Answers added to the Challenge log)
 
 Answer in `docs/results/challenge_log.md`. The reference answers are already there so you can check your reasoning after you have your own counts.
 

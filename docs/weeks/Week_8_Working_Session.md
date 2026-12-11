@@ -165,7 +165,7 @@ Escalation and the explanation agent are not called. `auto_acted` is false. `run
 
 ---
 
-## Challenge questions (Suha's Answers added to the Challenge log)
+## Challenge questions (Answers added to the Challenge log)
 
 Answer in `docs/results/challenge_log.md`.
 

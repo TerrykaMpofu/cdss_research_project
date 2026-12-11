@@ -1,6 +1,7 @@
-# Week 6 — one explanation per track
 
-These two rows come from the seed-42 reference run in `notebooks/02_model_training.ipynb`. SHAP values describe the fitted model. They are not a diagnosis. Replace the row if you retrain.
+# Week 6 — Reference SHAP Explanations
+
+The following SHAP examples were provided with the original seed-42 reference run in `notebooks/02_model_training.ipynb`. They document the reference models and should not be interpreted as explanations generated from the models trained in our subsequent experiments. SHAP values describe model behavior rather than clinical diagnoses. Patient-specific explanations must be regenerated when the trained models or evaluation cohort changes.
 
 ## Sepsis-SAGE — hold-out row 134, XGBoost
 

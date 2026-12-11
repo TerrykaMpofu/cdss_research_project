@@ -121,7 +121,7 @@ def main() -> int:
             state = runner.run(patient)
             record = _public(state)
             handle.write(json.dumps(record) + "\n")
-            if patient.get("source") == "teaching_sample": #By Suha: Every patient is processed and printed, but only teaching samples are added to public 
+            if patient.get("source") == "teaching_sample": # Every patient is processed and printed, but only teaching samples are added to public 
                 public.append(record)
             print(
                 f"{record['patient_id']:28} route={record['escalation']['route']:16} "
